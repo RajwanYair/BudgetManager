@@ -1,0 +1,98 @@
+@layer layout {
+    .app-header {
+        position: sticky;
+        top: 0;
+        z-index: var(--z-nav);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--sp-3) var(--sp-4);
+        background: var(--bg-nav);
+        border-block-end: 1px solid var(--border-color);
+        backdrop-filter: blur(10px);
+    }
+
+    .header-right {
+        display: flex;
+        align-items: center;
+        gap: var(--sp-2);
+    }
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: var(--sp-3);
+    }
+
+    .app-title {
+        font-size: var(--font-size-lg);
+        font-weight: 700;
+    }
+
+    .app-main {
+        padding: var(--sp-4);
+        padding-block-end: calc(var(--sp-12) + env(safe-area-inset-bottom, 0px) + 60px);
+        max-width: 600px;
+        margin-inline: auto;
+        min-height: calc(100dvh - 60px - 64px);
+    }
+
+    /* Bottom navigation */
+    .bottom-nav {
+        position: fixed;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: var(--z-nav);
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        padding: var(--sp-2) 0;
+        padding-block-end: calc(var(--sp-2) + env(safe-area-inset-bottom, 0px));
+        background: var(--bg-nav);
+        border-block-start: 1px solid var(--border-color);
+        backdrop-filter: blur(10px);
+    }
+
+    .nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: var(--sp-1) var(--sp-2);
+        border-radius: var(--radius-sm);
+        color: var(--text-secondary);
+        transition: color var(--transition-fast);
+        text-decoration: none;
+        font-size: var(--font-size-xs);
+    }
+
+    .nav-item.active {
+        color: var(--color-accent);
+    }
+
+    .nav-icon {
+        font-size: 1.4rem;
+    }
+
+    .nav-label {
+        font-size: var(--font-size-xs);
+        font-weight: 500;
+    }
+
+    /* Responsive grid for wider screens */
+    @media (width >= 768px) {
+        .app-main {
+            max-width: 720px;
+        }
+    }
+
+    @media (width >= 1024px) {
+        .bottom-nav {
+            position: static;
+            max-width: 720px;
+            margin-inline: auto;
+            border-radius: var(--radius-md);
+            margin-block-start: var(--sp-2);
+        }
+    }
+}

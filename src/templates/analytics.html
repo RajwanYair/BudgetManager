@@ -1,0 +1,32 @@
+<section id="section-analytics" class="animate-fade-in">
+    <div class="section-header">
+        <h2 class="section-title" data-i18n="analytics">📈 ניתוח</h2>
+    </div>
+
+    <!-- Spending donut -->
+    <div class="card" style="margin-bottom:var(--sp-4)">
+        <h3 style="font-weight:600;margin-bottom:var(--sp-3)">הוצאות לפי קטגוריה</h3>
+        <div id="donut-chart" style="display:flex;justify-content:center;margin:var(--sp-4) 0">
+            <svg id="spending-donut" width="180" height="180" viewBox="0 0 180 180" aria-label="תרשים הוצאות"></svg>
+        </div>
+        <div id="donut-legend" style="display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:center"></div>
+    </div>
+
+    <!-- Trend chart -->
+    <div class="card" style="margin-bottom:var(--sp-4)">
+        <h3 style="font-weight:600;margin-bottom:var(--sp-3)">מגמת הוצאות</h3>
+        <svg id="trend-chart" width="100%" height="150" viewBox="0 0 400 150" aria-label="מגמת הוצאות"></svg>
+    </div>
+
+    <!-- Top categories -->
+    <div class="card" style="margin-bottom:var(--sp-4)">
+        <h3 style="font-weight:600;margin-bottom:var(--sp-3)">קטגוריות מובילות</h3>
+        <div id="top-categories"></div>
+    </div>
+
+    <!-- Insights -->
+    <div class="card" style="border-inline-start:3px solid var(--color-accent)">
+        <h3 style="font-weight:600;margin-bottom:var(--sp-3)" data-i18n="insights">💡 תובנות</h3>
+        <div id="insights-list"></div>
+    </div>
+</section>

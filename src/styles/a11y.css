@@ -1,0 +1,48 @@
+@layer a11y {
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+
+    @media (prefers-contrast: more) {
+        :root {
+            --border-color: #000;
+            --text-secondary: #333;
+        }
+
+        [data-theme="dark"],
+        [data-theme="amoled"] {
+            --border-color: #fff;
+            --text-secondary: #ccc;
+        }
+    }
+
+    /* Focus visible ring */
+    :focus-visible {
+        outline: 3px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+
+    /* Skip link */
+    .skip-link {
+        position: absolute;
+        top: -100%;
+        inset-inline-start: var(--sp-4);
+        background: var(--color-accent);
+        color: #fff;
+        padding: var(--sp-2) var(--sp-4);
+        border-radius: var(--radius-sm);
+        z-index: 9999;
+        font-weight: 600;
+    }
+
+    .skip-link:focus {
+        top: var(--sp-4);
+    }
+}

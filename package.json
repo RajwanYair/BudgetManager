@@ -1,0 +1,27 @@
+{
+    "name": "budget-manager",
+    "version": "0.1.0",
+    "description": "Best-in-class budget manager for newbies, students & teenagers — Hebrew RTL, gamified, offline-first",
+    "type": "module",
+    "private": true,
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc -b && vite build",
+        "preview": "vite preview",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "test:coverage": "vitest run --coverage",
+        "lint:html": "htmlhint --config .htmlhintrc index.html",
+        "lint:css": "stylelint --cache --cache-location node_modules/.cache/stylelint/ --config .stylelintrc.json --max-warnings 0 \"src/**/*.css\"",
+        "lint:js": "eslint --cache --cache-location node_modules/.cache/eslint/ --max-warnings 0 .",
+        "lint:md": "markdownlint-cli2 \"*.md\" \".github/**/*.md\"",
+        "lint": "npm run lint:html && npm run lint:css && npm run lint:js && npm run lint:md",
+        "typecheck": "tsc -b --noEmit",
+        "check": "npm run typecheck && npm run lint && npm run test",
+        "ci": "npm run check && npm run build"
+    },
+    "engines": {
+        "node": ">=22.0.0"
+    },
+    "comment:deps": "All devDependencies are installed in the parent MyScripts/ workspace. Run `npm install` from ../MyScripts to provision."
+}

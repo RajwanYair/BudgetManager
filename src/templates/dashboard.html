@@ -1,0 +1,73 @@
+<section id="section-dashboard" class="animate-fade-in">
+    <div class="section-header">
+        <h2 class="section-title" data-i18n="nav_home">🏠 בית</h2>
+    </div>
+
+    <!-- Balance card -->
+    <div class="card" id="balance-card">
+        <div style="text-align:center">
+            <p style="color:var(--text-secondary);font-size:var(--font-size-sm)" data-i18n="balance">יתרה</p>
+            <p class="amount-large" id="dashboard-balance">₪0</p>
+        </div>
+        <div style="display:flex;justify-content:space-around;margin-top:var(--sp-4)">
+            <div style="text-align:center">
+                <p style="font-size:var(--font-size-xs);color:var(--text-secondary)" data-i18n="total_income">סה״כ הכנסות</p>
+                <p style="color:var(--color-income);font-weight:700" id="dashboard-income">₪0</p>
+            </div>
+            <div style="text-align:center">
+                <p style="font-size:var(--font-size-xs);color:var(--text-secondary)" data-i18n="total_expenses">סה״כ הוצאות</p>
+                <p style="color:var(--color-expense);font-weight:700" id="dashboard-expenses">₪0</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Budget health -->
+    <div class="card" style="margin-top:var(--sp-3)" id="budget-health-card">
+        <p style="font-weight:600;margin-bottom:var(--sp-2)" data-i18n="budget">תקציב</p>
+        <div class="progress-bar">
+            <div class="progress-fill" id="budget-health-fill" style="width:0%;background:var(--color-success)"></div>
+        </div>
+        <p style="font-size:var(--font-size-xs);color:var(--text-secondary);margin-top:var(--sp-1)" id="budget-health-text"></p>
+    </div>
+
+    <!-- Gamification strip -->
+    <div class="card" style="margin-top:var(--sp-3);display:flex;justify-content:space-around;align-items:center" id="gamification-strip">
+        <div style="text-align:center">
+            <span class="level-badge" id="dash-level">🐣 Lv.1</span>
+        </div>
+        <div style="text-align:center;flex:1;margin:0 var(--sp-3)">
+            <div class="xp-bar"><div class="xp-bar-fill" id="dash-xp-fill" style="width:0%"></div></div>
+            <p style="font-size:var(--font-size-xs);color:var(--text-secondary)" id="dash-xp-text">0 XP</p>
+        </div>
+        <div class="streak-flame" id="dash-streak">🔥 0</div>
+    </div>
+
+    <!-- Recent transactions -->
+    <div style="margin-top:var(--sp-4)">
+        <div class="section-header">
+            <h3 style="font-size:var(--font-size-md);font-weight:600" data-i18n="nav_transactions">תנועות אחרונות</h3>
+            <a href="#transactions" style="font-size:var(--font-size-sm)">הכל →</a>
+        </div>
+        <div id="recent-transactions">
+            <div class="empty-state">
+                <span class="empty-state-icon">💳</span>
+                <p data-i18n="no_transactions">אין תנועות עדיין. הוסף את הראשונה! 🚀</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active goals -->
+    <div style="margin-top:var(--sp-4)">
+        <div class="section-header">
+            <h3 style="font-size:var(--font-size-md);font-weight:600" data-i18n="goals">יעדי חיסכון</h3>
+            <a href="#goals" style="font-size:var(--font-size-sm)">הכל →</a>
+        </div>
+        <div id="active-goals"></div>
+    </div>
+
+    <!-- Daily insight -->
+    <div class="card" style="margin-top:var(--sp-3);border-inline-start:3px solid var(--color-accent)" id="daily-insight">
+        <p style="font-size:var(--font-size-sm);color:var(--text-secondary)" data-i18n="insights">💡 תובנה יומית</p>
+        <p id="insight-text" style="margin-top:var(--sp-1)"></p>
+    </div>
+</section>

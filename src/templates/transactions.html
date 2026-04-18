@@ -1,0 +1,26 @@
+<section id="section-transactions" class="animate-fade-in">
+    <div class="section-header">
+        <h2 class="section-title" data-i18n="nav_transactions">💳 תנועות</h2>
+        <button class="btn btn-primary" data-action="open-add-transaction" data-i18n="add_transaction">+ הוספת תנועה</button>
+    </div>
+
+    <!-- Type toggle -->
+    <div class="toggle" id="tx-type-filter" style="margin-bottom:var(--sp-3)">
+        <button class="toggle-option active" data-filter="all">הכל</button>
+        <button class="toggle-option" data-filter="income" data-i18n="income">הכנסה</button>
+        <button class="toggle-option" data-filter="expense" data-i18n="expense">הוצאה</button>
+    </div>
+
+    <!-- Search -->
+    <div style="margin-bottom:var(--sp-3)">
+        <input type="search" id="tx-search" placeholder="🔍 חיפוש תנועות..." style="width:100%" data-i18n-placeholder="search" />
+    </div>
+
+    <!-- Transaction list -->
+    <div id="transaction-list">
+        <div class="empty-state">
+            <span class="empty-state-icon">💳</span>
+            <p data-i18n="no_transactions">אין תנועות עדיין. הוסף את הראשונה! 🚀</p>
+        </div>
+    </div>
+</section>

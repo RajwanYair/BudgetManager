@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="מנהל תקציב — ניהול כספים חכם לסטודנטים ובני נוער" />
+    <meta name="theme-color" content="#6c5ce7" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="manifest" href="/BudgetManager/manifest.json" />
+    <link rel="icon" href="/BudgetManager/icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/BudgetManager/icons/icon-192.png" />
+    <title>מנהל תקציב</title>
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/themes.css" />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/layout.css" />
+    <link rel="stylesheet" href="/src/styles/components.css" />
+    <link rel="stylesheet" href="/src/styles/animations.css" />
+    <link rel="stylesheet" href="/src/styles/gamification.css" />
+    <link rel="stylesheet" href="/src/styles/a11y.css" />
+</head>
+<body>
+    <!-- App Shell -->
+    <header class="app-header" role="banner">
+        <div class="header-right">
+            <h1 class="app-title">💰 מנהל תקציב</h1>
+        </div>
+        <div class="header-left">
+            <span id="xp-badge" class="xp-badge" aria-label="XP">🐣 Lv.1</span>
+            <span id="streak-badge" class="streak-badge" aria-label="רצף">🔥 0</span>
+            <button id="theme-toggle" class="icon-btn" aria-label="החלף ערכת נושא" data-action="toggle-theme">🌙</button>
+        </div>
+    </header>
+
+    <nav class="bottom-nav" role="navigation" aria-label="ניווט ראשי">
+        <a href="#dashboard" class="nav-item active" data-section="dashboard" aria-label="לוח בקרה">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">בית</span>
+        </a>
+        <a href="#transactions" class="nav-item" data-section="transactions" aria-label="תנועות">
+            <span class="nav-icon">💳</span>
+            <span class="nav-label">תנועות</span>
+        </a>
+        <a href="#budgets" class="nav-item" data-section="budgets" aria-label="תקציבים">
+            <span class="nav-icon">📊</span>
+            <span class="nav-label">תקציב</span>
+        </a>
+        <a href="#goals" class="nav-item" data-section="goals" aria-label="יעדי חיסכון">
+            <span class="nav-icon">🎯</span>
+            <span class="nav-label">יעדים</span>
+        </a>
+        <a href="#achievements" class="nav-item" data-section="achievements" aria-label="הישגים">
+            <span class="nav-icon">🏆</span>
+            <span class="nav-label">הישגים</span>
+        </a>
+    </nav>
+
+    <main id="app-main" class="app-main" role="main">
+        <!-- Sections injected lazily by template-loader -->
+    </main>
+
+    <!-- Quick-add FAB -->
+    <button id="fab-add" class="fab" aria-label="הוספת תנועה מהירה" data-action="quick-add">＋</button>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Modal overlay -->
+    <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div id="modal-content" class="modal-content"></div>
+    </div>
+
+    <!-- Confetti canvas for celebrations -->
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

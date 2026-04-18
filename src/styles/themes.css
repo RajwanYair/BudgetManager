@@ -1,0 +1,41 @@
+@layer themes {
+    /* Light theme (default) */
+    :root,
+    [data-theme="light"] {
+        --bg-primary: #f8f9fa;
+        --bg-card: #fff;
+        --bg-nav: #fff;
+        --bg-input: #f1f3f5;
+        --text-primary: #212529;
+        --text-secondary: #6c757d;
+        --text-muted: #adb5bd;
+        --border-color: #dee2e6;
+        --overlay-bg: rgb(0 0 0 / 40%);
+    }
+
+    /* Dark theme */
+    [data-theme="dark"] {
+        --bg-primary: #1a1a2e;
+        --bg-card: #16213e;
+        --bg-nav: #0f3460;
+        --bg-input: #1a1a3e;
+        --text-primary: #e8e8e8;
+        --text-secondary: #a0a0b0;
+        --text-muted: #6c6c7c;
+        --border-color: #2a2a4a;
+        --overlay-bg: rgb(0 0 0 / 60%);
+    }
+
+    /* AMOLED theme */
+    [data-theme="amoled"] {
+        --bg-primary: #000;
+        --bg-card: #0a0a0a;
+        --bg-nav: #050505;
+        --bg-input: #111;
+        --text-primary: #f0f0f0;
+        --text-secondary: #888;
+        --text-muted: #555;
+        --border-color: #222;
+        --overlay-bg: rgb(0 0 0 / 80%);
+    }
+}
