@@ -1,0 +1,92 @@
+name: Bug Report
+description: Report a bug in BudgetManager
+title: "[Bug]: "
+labels:
+  - "bug"
+  - "needs-triage"
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please fill in as much detail as possible.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of the app is affected?
+      options:
+        - Transactions
+        - Budgets
+        - Goals
+        - Dashboard / Analytics
+        - Recurring transactions
+        - Split expenses
+        - Family / group mode
+        - Settings
+        - Gamification / achievements
+        - Onboarding
+        - i18n / Hebrew text
+        - Sync / Google Sheets
+        - Notifications
+        - Service Worker / Offline
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug.
+      placeholder: "When I tap 'Add transaction', the modal doesn't open..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+      placeholder: "The add-transaction modal should open."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to the Transactions section
+        2. Tap '+ Add'
+        3. ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: locale
+    attributes:
+      label: App language
+      options:
+        - Hebrew (עברית)
+        - English
+        - Both
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: "Chrome 123, iOS Safari 17, Firefox 124..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Screenshots, console errors, or anything else relevant.
+    validations:
+      required: false

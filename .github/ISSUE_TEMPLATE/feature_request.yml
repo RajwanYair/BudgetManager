@@ -1,0 +1,82 @@
+name: Feature Request
+description: Suggest a new feature or improvement for BudgetManager
+title: "[Feature]: "
+labels:
+  - "enhancement"
+  - "needs-triage"
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the feature idea! Tell us what you'd like to see.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of the app would this improve?
+      options:
+        - Transactions
+        - Budgets
+        - Goals
+        - Dashboard / Analytics
+        - Recurring transactions
+        - Split expenses
+        - Family / group mode
+        - Settings
+        - Gamification / achievements
+        - Onboarding
+        - i18n / Hebrew support
+        - Sync / Google Sheets
+        - Notifications
+        - PWA / Offline
+        - New section / feature
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the problem or friction you're experiencing.
+      placeholder: "I can't easily see how much I've spent vs. earned in a month..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Describe your proposed solution
+      placeholder: "Add a monthly income vs. expenses chart on the dashboard..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
+      placeholder: "I tried using the analytics section but it doesn't show income..."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: How important is this to you?
+      options:
+        - "Nice to have"
+        - "Would significantly improve my usage"
+        - "Blocking me from using the app"
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Mockups, examples from other apps, or anything else helpful.
+    validations:
+      required: false
