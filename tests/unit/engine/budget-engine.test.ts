@@ -4,7 +4,7 @@ import type { Budget, Transaction } from '../../../src/types/budget.js';
 
 function tx(overrides: Partial<Transaction> = {}): Transaction {
     const now = new Date().toISOString().slice(0, 10);
-    return { id: 't1', date: now, amount: 100, type: 'expense', category: 'food', note: '', tags: [], recurring: false, ...overrides };
+    return { id: 't1', date: now, amount: 100, type: 'expense', category: 'food', note: '', tags: [], recurring: false, currency: 'ILS', ...overrides };
 }
 
 function budget(overrides: Partial<Budget> = {}): Budget {

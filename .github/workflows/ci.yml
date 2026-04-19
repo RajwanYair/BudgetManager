@@ -1,42 +1,64 @@
 name: CI
+run-name: CI - ${{ github.event_name }} - ${{ github.ref_name || github.head_ref || github.sha }}
 
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+permissions: read-all
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '22'
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    name: Test And i18n Check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npx vitest run --reporter=verbose
-      - run: node scripts/check-i18n-parity.mjs
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Bootstrap standalone CI toolchain
+        run: npm install --no-save typescript vite vitest happy-dom @vitest/coverage-v8
+      - name: Run unit tests
+        run: npx vitest run --reporter=verbose
+      - name: Check i18n parity
+        run: node scripts/check-i18n-parity.mjs
 
   build:
-    runs-on: ubuntu-latest
+    name: Build Site
+    runs-on: ubuntu-24.04
     needs: test
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npx vite build
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Bootstrap standalone CI toolchain
+        run: npm install --no-save typescript vite vitest happy-dom @vitest/coverage-v8
+      - name: Build production bundle
+        run: npx vite build
       - name: Check bundle size
         run: |
           MAX_SIZE=30720  # 30 KB
           MAIN_SIZE=$(stat -c%s dist/assets/index-*.js 2>/dev/null | head -1 || echo "0")
           echo "Main bundle: $MAIN_SIZE bytes"
           if [ "$MAIN_SIZE" -gt "$MAX_SIZE" ]; then
-            echo "⚠️ Main bundle exceeds 30KB limit"
+            echo "WARNING: Main bundle exceeds 30KB limit"
           fi
       - uses: actions/upload-artifact@v4
         with:
@@ -44,10 +66,13 @@ jobs:
           path: dist/
 
   deploy:
-    runs-on: ubuntu-latest
+    name: Deploy To GitHub Pages
+    runs-on: ubuntu-24.04
     needs: build
     if: github.ref == 'refs/heads/main'
+    timeout-minutes: 15
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:

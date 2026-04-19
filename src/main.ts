@@ -13,7 +13,7 @@ import { registerSW } from './core/sw-register.js';
 import { initI18n } from './core/i18n.js';
 import { SECTIONS } from './core/constants.js';
 import type { SectionName } from './core/constants.js';
-import { isOnboardingDone } from './sections/onboarding.js';
+import { isOnboardingDone } from './core/onboarding-state.js';
 
 /* ── Bootstrap ── */
 

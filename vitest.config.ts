@@ -1,8 +1,10 @@
+import { sharedVitestTestConfig } from '../tooling/vitest/base.mjs';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
     test: {
-        environment: 'happy-dom',
+        ...sharedVitestTestConfig,
+        environment: 'node',
         include: ['tests/**/*.test.ts'],
         coverage: {
             provider: 'v8',

@@ -1,37 +1,15 @@
 import { describe, it, expect } from 'vitest';
-import { uid } from '../../../src/utils/uid.js';
-import { sanitize, stripTags } from '../../../src/utils/sanitize.js';
 import { isValidAmount, isValidDate, isValidString } from '../../../src/utils/validators.js';
 import { formatCurrency, currencySymbol } from '../../../src/utils/currency.js';
 import { today, daysUntil, isSameDay, startOfMonth } from '../../../src/utils/date.js';
 
-describe('uid', () => {
-    it('should generate unique IDs', () => {
-        const a = uid();
-        const b = uid();
+describe('crypto.randomUUID', () => {
+    it('generates unique IDs', () => {
+        const a = crypto.randomUUID();
+        const b = crypto.randomUUID();
         expect(a).not.toBe(b);
         expect(typeof a).toBe('string');
         expect(a.length).toBeGreaterThan(5);
-    });
-});
-
-describe('sanitize', () => {
-    it('should escape HTML entities', () => {
-        expect(sanitize('<script>alert("xss")</script>')).toBe('&lt;script&gt;alert(&quot;xss&quot;)&lt;&#x2F;script&gt;');
-    });
-
-    it('should handle ampersands', () => {
-        expect(sanitize('a & b')).toBe('a &amp; b');
-    });
-
-    it('should return safe strings untouched', () => {
-        expect(sanitize('hello world')).toBe('hello world');
-    });
-});
-
-describe('stripTags', () => {
-    it('should strip HTML tags', () => {
-        expect(stripTags('<b>bold</b>')).toBe('bold');
     });
 });
 

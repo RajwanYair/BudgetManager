@@ -7,7 +7,7 @@ import { formatCurrency } from '../utils/currency.js';
 import { EXPENSE_CATEGORIES } from '../core/constants.js';
 import { calcAllBudgets, totalBudgetLimit, totalBudgetSpent } from '../engine/budget-engine.js';
 import type { Budget } from '../types/budget.js';
-import { uid } from '../utils/uid.js';
+
 
 let _unsubTx: (() => void) | null = null;
 let _unsubBudgets: (() => void) | null = null;
@@ -154,7 +154,7 @@ export function mount(): void {
         if (!category) { showToast('⚠️ נא לבחור קטגוריה'); return; }
         if (!isValidAmount(limit)) { showToast('⚠️ נא להזין סכום תקין'); return; }
 
-        const budget: Budget = { id: uid(), category, limit, period, rollover: false };
+        const budget: Budget = { id: crypto.randomUUID(), category, limit, period, rollover: false };
         storeSet('budgets', [...storeGet('budgets'), budget]);
         hideModal();
         showToast('✅ תקציב נוסף!');

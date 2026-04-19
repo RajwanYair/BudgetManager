@@ -3,7 +3,7 @@ import { onAction } from '../core/events.js';
 import { showToast, showModal, hideModal, setTheme } from '../core/ui.js';
 import { setLocale, getLocale, t } from '../core/i18n.js';
 import { clearState } from '../core/state.js';
-import { toCSV, toJSON } from '../utils/export.js';
+import { toCSV, toJSON, downloadFile } from '../utils/export.js';
 import { STORAGE_KEYS } from '../core/constants.js';
 
 export function mount(): void {
@@ -20,13 +20,13 @@ export function mount(): void {
     onAction('export-csv', () => {
         const transactions = storeGet('transactions');
         const csv = toCSV(transactions);
-        downloadBlob(csv, 'budget-manager-export.csv', 'text/csv');
+        downloadFile(csv, 'budget-manager-export.csv', 'text/csv');
         showToast(t('data_exported'));
     });
 
     onAction('export-json', () => {
         const data = toJSON(storeGet('transactions'));
-        downloadBlob(data, 'budget-manager-export.json', 'application/json');
+        downloadFile(data, 'budget-manager-export.json', 'application/json');
         showToast(t('data_exported'));
     });
 
@@ -131,12 +131,3 @@ function renderSettings(): void {
     `;
 }
 
-function downloadBlob(content: string, filename: string, mimeType: string): void {
-    const blob = new Blob([content], { type: mimeType });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    a.click();
-    URL.revokeObjectURL(url);
-}

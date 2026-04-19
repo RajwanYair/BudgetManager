@@ -1,7 +1,6 @@
 import { storeGet, storeSet, storeSubscribe } from '../core/store.js';
 import { onAction } from '../core/events.js';
 import { showModal, hideModal, showToast } from '../core/ui.js';
-import { uid } from '../utils/uid.js';
 import { sanitize } from '../utils/sanitize.js';
 import { isValidAmount, isValidString } from '../utils/validators.js';
 import { formatCurrency } from '../utils/currency.js';
@@ -165,11 +164,12 @@ export function mount(): void {
         }
 
         const tx: Transaction = {
-            id: uid(),
+            id: crypto.randomUUID(),
             date,
             amount,
             type,
             category,
+            currency: storeGet('config').currency,
             note: sanitize(note),
             tags: tagsRaw.split(/[,\s]+/).filter(t => t.length > 0).map(t => sanitize(t)),
             recurring: false,

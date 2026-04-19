@@ -1,5 +1,8 @@
 {
-    "extends": "stylelint-config-standard",
+    "extends": [
+        "../tooling/stylelint/base.json",
+        "stylelint-config-standard"
+    ],
     "rules": {
         "selector-class-pattern": null,
         "custom-property-pattern": null,

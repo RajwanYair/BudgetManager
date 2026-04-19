@@ -2,6 +2,8 @@
 
 export type RecurringFrequency = 'daily' | 'weekly' | 'biweekly' | 'monthly' | 'yearly';
 
+import type { CurrencyCode } from './currency.js';
+
 export interface RecurringTransaction {
     id: string;
     /** Template fields */
@@ -10,6 +12,7 @@ export interface RecurringTransaction {
     category: string;
     note: string;
     tags: string[];
+    currency: CurrencyCode;  // original entry currency
     /** Schedule */
     frequency: RecurringFrequency;
     nextDate: string;        // ISO date of next occurrence

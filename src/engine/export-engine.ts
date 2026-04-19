@@ -116,24 +116,20 @@ export function filterTransactions(txs: Transaction[], opts: ExportOptions): Tra
     return filtered;
 }
 
-/* ── Download Helper ── */
-
-export function downloadBlob(content: string, fileName: string, mimeType: string): void {
-    const blob = new Blob([content], { type: mimeType });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = fileName;
-    a.click();
-    URL.revokeObjectURL(url);
-}
-
-export function exportTransactions(txs: Transaction[], opts: ExportOptions): void {
+/** Build the export content string and metadata without triggering a download.
+ *  Callers should use downloadFile() from utils/export.ts to trigger the actual download. */
+export function buildExport(
+    txs: Transaction[],
+    opts: ExportOptions,
+): { content: string; mimeType: string; filename: string } {
     const filtered = filterTransactions(txs, opts);
+    const ext = opts.format;
     const content = opts.format === 'csv'
         ? transactionsToCSV(filtered, opts.includeHeaders !== false)
         : transactionsToJSON(filtered);
-    const ext = opts.format;
-    const mime = opts.format === 'csv' ? 'text/csv;charset=utf-8' : 'application/json';
-    downloadBlob(content, `transactions.${ext}`, mime);
+    return {
+        content,
+        mimeType: ext === 'csv' ? 'text/csv;charset=utf-8' : 'application/json',
+        filename: `transactions.${ext}`,
+    };
 }

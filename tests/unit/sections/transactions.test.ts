@@ -2,11 +2,10 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { createStore, storeGet, storeSet } from '../../../src/core/store.js';
 import { DEFAULT_STORE } from '../../../src/core/defaults.js';
 import type { Transaction } from '../../../src/types/budget.js';
-import { uid } from '../../../src/utils/uid.js';
 
 function makeTx(overrides: Partial<Transaction> = {}): Transaction {
     return {
-        id: uid(),
+        id: crypto.randomUUID(),
         date: '2026-04-18',
         amount: 50,
         type: 'expense',
@@ -14,6 +13,7 @@ function makeTx(overrides: Partial<Transaction> = {}): Transaction {
         note: '',
         tags: [],
         recurring: false,
+        currency: 'ILS',
         ...overrides,
     };
 }

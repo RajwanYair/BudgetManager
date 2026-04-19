@@ -1,33 +1,32 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { isOnboardingDone, markOnboardingDone } from '../../../src/core/onboarding-state.js';
 
-describe('onboarding', () => {
+describe('onboarding-state', () => {
     const store = new Map<string, string>();
-    const mockLS = {
-        getItem: vi.fn((key: string) => store.get(key) ?? null),
-        setItem: vi.fn((key: string, val: string) => { store.set(key, val); }),
-        removeItem: vi.fn((key: string) => { store.delete(key); }),
-        clear: vi.fn(() => { store.clear(); }),
-        get length() { return store.size; },
-        key: vi.fn(() => null),
-    };
 
     beforeEach(() => {
         store.clear();
-        Object.defineProperty(globalThis, 'localStorage', { value: mockLS, writable: true, configurable: true });
+        vi.stubGlobal('localStorage', {
+            getItem: (key: string) => store.get(key) ?? null,
+            setItem: (key: string, val: string) => { store.set(key, val); },
+            removeItem: (key: string) => { store.delete(key); },
+            clear: () => { store.clear(); },
+            get length() { return store.size; },
+            key: () => null,
+        });
     });
 
-    afterEach(() => {
-        vi.restoreAllMocks();
-    });
-
-    it('returns false when onboarding not done', async () => {
-        const { isOnboardingDone } = await import('../../../src/sections/onboarding.js');
+    it('returns false when onboarding not done', () => {
         expect(isOnboardingDone()).toBe(false);
     });
 
-    it('returns true when onboarding done', async () => {
+    it('returns true when onboarding done', () => {
         store.set('bm_onboarding_done', 'true');
-        const { isOnboardingDone } = await import('../../../src/sections/onboarding.js');
+        expect(isOnboardingDone()).toBe(true);
+    });
+
+    it('markOnboardingDone sets the flag', () => {
+        markOnboardingDone();
         expect(isOnboardingDone()).toBe(true);
     });
 });

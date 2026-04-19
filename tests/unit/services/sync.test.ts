@@ -1,4 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+// @vitest-environment happy-dom
+
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 // Mock fetch, navigator.onLine, indexedDB, crypto
 const mockFetch = vi.fn();
@@ -19,10 +21,10 @@ const mockIDB = {
                         put: vi.fn((v: unknown) => { idbStore.set((v as { id: string }).id, v); }),
                         getAll: (() => {
                             const r = { onsuccess: null as (() => void) | null, onerror: null as (() => void) | null, result: [] as unknown[] };
-                            setTimeout(() => {
+                            queueMicrotask(() => {
                                 r.result = [...idbStore.values()];
                                 r.onsuccess?.();
-                            }, 0);
+                            });
                             return r;
                         })(),
                     }),
@@ -33,7 +35,7 @@ const mockIDB = {
             onerror: null as ((ev: unknown) => void) | null,
             onupgradeneeded: null as ((ev: unknown) => void) | null,
         };
-        setTimeout(() => req.onsuccess?.({}), 0);
+        queueMicrotask(() => req.onsuccess?.({}));
         return req;
     }),
 };
@@ -44,6 +46,11 @@ describe('sheets service', () => {
         vi.resetModules();
         mockFetch.mockReset();
         idbStore.clear();
+    });
+
+    afterEach(async () => {
+        const { destroySheets } = await import('../../../src/services/sheets.js');
+        destroySheets();
     });
 
     it('fetchTab returns empty array when no scriptUrl', async () => {
@@ -109,6 +116,11 @@ describe('auth service', () => {
             setItem: vi.fn((k: string, v: string) => store.set(k, v)),
             removeItem: vi.fn((k: string) => store.delete(k)),
         });
+    });
+
+    afterEach(async () => {
+        const { destroySheets } = await import('../../../src/services/sheets.js');
+        destroySheets();
     });
 
     it('initAuth creates user ID', async () => {

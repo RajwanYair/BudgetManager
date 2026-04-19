@@ -1,3 +1,5 @@
+// @vitest-environment happy-dom
+
 import { describe, it, expect } from 'vitest';
 
 import { formatBytes, createReceiptUrl } from '../../../src/services/receipts.js';

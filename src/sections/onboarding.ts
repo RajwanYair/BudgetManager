@@ -3,6 +3,7 @@ import { onAction } from '../core/events.js';
 import { showToast } from '../core/ui.js';
 import { navigateTo } from '../core/nav.js';
 import { EXPENSE_CATEGORIES, STORAGE_KEYS, SECTIONS } from '../core/constants.js';
+import { isOnboardingDone, markOnboardingDone } from '../core/onboarding-state.js';
 import { t } from '../core/i18n.js';
 import { suggest503020 } from '../engine/budget-engine.js';
 import { initAchievements } from '../engine/gamification-engine.js';
@@ -14,11 +15,6 @@ const _selections: { name: string; income: number; categories: string[] } = {
     income: 0,
     categories: [],
 };
-
-/** Check if onboarding has been completed */
-export function isOnboardingDone(): boolean {
-    return localStorage.getItem(STORAGE_KEYS.ONBOARDING_DONE) === 'true';
-}
 
 function renderStep(): void {
     const container = document.getElementById('onboarding-content');
@@ -110,7 +106,7 @@ function finishOnboarding(): void {
         storeSet('gamification', { ...gam, achievements: initAchievements() });
     }
 
-    localStorage.setItem(STORAGE_KEYS.ONBOARDING_DONE, 'true');
+    markOnboardingDone();
     showToast(t('onboarding_done'));
     navigateTo(SECTIONS.DASHBOARD);
 }
@@ -152,7 +148,7 @@ export function mount(): void {
     });
 
     onAction('onb-skip', () => {
-        localStorage.setItem(STORAGE_KEYS.ONBOARDING_DONE, 'true');
+        markOnboardingDone();
         // Init achievements anyway
         const gam = storeGet('gamification');
         if (gam.achievements.length === 0) {

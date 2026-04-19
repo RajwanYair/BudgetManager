@@ -4,7 +4,7 @@ import { showModal, hideModal, showToast } from '../core/ui.js';
 import { sanitize } from '../utils/sanitize.js';
 import { isValidAmount } from '../utils/validators.js';
 import { formatCurrency } from '../utils/currency.js';
-import { uid } from '../utils/uid.js';
+
 import { daysUntil } from '../utils/date.js';
 import { calcAllGoals, fundGoal, getReachedMilestones } from '../engine/goal-engine.js';
 import type { Goal, GoalStatus } from '../types/budget.js';
@@ -146,7 +146,7 @@ export function mount(): void {
         if (!isValidAmount(target)) { showToast('⚠️ נא להזין סכום'); return; }
         if (!deadline) { showToast('⚠️ נא לבחור תאריך'); return; }
 
-        const goal: Goal = { id: uid(), name, targetAmount: target, currentAmount: 0, deadline, icon, status: 'active' };
+        const goal: Goal = { id: crypto.randomUUID(), name, targetAmount: target, currentAmount: 0, deadline, icon, status: 'active' };
         storeSet('goals', [...storeGet('goals'), goal]);
         hideModal();
         showToast('🎯 יעד חדש נוצר!');

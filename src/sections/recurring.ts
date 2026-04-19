@@ -56,7 +56,7 @@ export function mount(): void {
             return;
         }
 
-        const rec = createRecurring({ amount, type, category, note, tags: [], frequency, nextDate, active: true });
+        const rec = createRecurring({ amount, type, category, note, tags: [], frequency, nextDate, active: true, currency: storeGet('config').currency });
         const recs = loadRecurrings();
         recs.unshift(rec);
         saveRecurrings(recs);

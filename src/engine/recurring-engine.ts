@@ -41,6 +41,7 @@ export function triggerRecurring(rec: RecurringTransaction): { transaction: Tran
         amount: rec.amount,
         type: rec.type,
         category: rec.category,
+        currency: rec.currency,
         note: rec.note,
         tags: [...rec.tags],
         recurring: true,
