@@ -1,1 +1,66 @@
-{}
+{
+  // TypeScript
+  "typescript.tsdk": "../node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "typescript.preferences.quoteStyle": "single",
+
+  // ESLint
+  "eslint.workingDirectories": ["."],
+  "eslint.useFlatConfig": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+
+  // Vitest
+  "vitest.enable": true,
+  "vitest.rootConfig": "vitest.config.ts",
+
+  // Editor
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.rulers": [100],
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.trimAutoWhitespace": true,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.eol": "\n",
+
+  // File associations
+  "files.associations": {
+    "*.css": "css",
+    "*.ts": "typescript",
+    "*.mjs": "javascript",
+    "*.cjs": "javascript"
+  },
+
+  // Exclude noise from explorer
+  "files.exclude": {
+    "dist/": true,
+    "coverage/": true,
+    ".nyc_output/": true
+  },
+
+  // CSS: enable custom properties validation
+  "css.customData": [],
+  "css.lint.unknownAtRules": "ignore",
+
+  // Spell checker (if cspell is installed)
+  "cSpell.words": [
+    "BudgetManager",
+    "vitest",
+    "rtl",
+    "i18n",
+    "shekel",
+    "shekels",
+    "haptic",
+    "haptics",
+    "gamification",
+    "onboarding",
+    "Leumi",
+    "Hapoalim",
+    "Mizrahi",
+    "YNAB"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "recommendations": [
+    // TypeScript / JavaScript
+    "dbaeumer.vscode-eslint",
+    "ms-vscode.vscode-typescript-next",
+
+    // Testing
+    "vitest.explorer",
+
+    // CSS / styling
+    "stylelint.vscode-stylelint",
+
+    // Formatting
+    "esbenp.prettier-vscode",
+    "editorconfig.editorconfig",
+
+    // Markdown
+    "davidanson.vscode-markdownlint",
+    "streetsidesoftware.code-spell-checker",
+
+    // Git
+    "eamodio.gitlens",
+    "mhutchie.git-graph",
+
+    // GitHub
+    "github.copilot",
+    "github.copilot-chat",
+    "github.vscode-pull-request-github",
+
+    // PWA / Web
+    "ms-vscode.live-server",
+
+    // Icons
+    "pkief.material-icon-theme"
+  ]
+}
