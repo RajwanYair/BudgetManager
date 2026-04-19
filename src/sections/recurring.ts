@@ -16,26 +16,16 @@ import {
 } from '../engine/recurring-engine.js';
 import type { RecurringTransaction, RecurringFrequency } from '../types/recurring.js';
 
-const RECURRING_KEY = 'bm_recurring';
-
-function loadRecurrings(): RecurringTransaction[] {
-    try {
-        return JSON.parse(localStorage.getItem(RECURRING_KEY) ?? '[]') as RecurringTransaction[];
-    } catch { return []; }
-}
-
-function saveRecurrings(recs: RecurringTransaction[]): void {
-    localStorage.setItem(RECURRING_KEY, JSON.stringify(recs));
-}
+// Data for recurring items now lives in storeGet('recurringItems') / storeSet('recurringItems', ...).
+// Legacy localStorage key 'bm_recurring' is kept for reference only.
 
 export function mount(): void {
     // Process due recurrings on mount
-    const recurrings = loadRecurrings();
+    const recurrings = storeGet('recurringItems');
     const { newTransactions, updatedRecurrings } = processAllDue(recurrings);
     if (newTransactions.length > 0) {
-        const txs = storeGet('transactions');
-        storeSet('transactions', [...txs, ...newTransactions]);
-        saveRecurrings(updatedRecurrings);
+        storeSet('transactions', [...storeGet('transactions'), ...newTransactions]);
+        storeSet('recurringItems', updatedRecurrings);
         showToast(`🔄 ${newTransactions.length} ${t('recurring_processed')}`);
     }
 
@@ -57,9 +47,7 @@ export function mount(): void {
         }
 
         const rec = createRecurring({ amount, type, category, note, tags: [], frequency, nextDate, active: true, currency: storeGet('config').currency });
-        const recs = loadRecurrings();
-        recs.unshift(rec);
-        saveRecurrings(recs);
+        storeSet('recurringItems', [rec, ...storeGet('recurringItems')]);
         hideModal();
         showToast('✅ ' + t('recurring_added'));
         renderRecurrings();
@@ -68,20 +56,19 @@ export function mount(): void {
     onAction('toggle-recurring', (target) => {
         const id = target.dataset['recId'];
         if (!id) return;
-        const recs = loadRecurrings();
+        const recs = [...storeGet('recurringItems')];
         const idx = recs.findIndex(r => r.id === id);
         if (idx === -1) return;
 
         recs[idx] = recs[idx]!.active ? pauseRecurring(recs[idx]!) : resumeRecurring(recs[idx]!);
-        saveRecurrings(recs);
+        storeSet('recurringItems', recs);
         renderRecurrings();
     });
 
     onAction('delete-recurring', (target) => {
         const id = target.dataset['recId'];
         if (!id) return;
-        const recs = loadRecurrings().filter(r => r.id !== id);
-        saveRecurrings(recs);
+        storeSet('recurringItems', storeGet('recurringItems').filter(r => r.id !== id));
         renderRecurrings();
         showToast('🗑️ ' + t('deleted'));
     });
@@ -98,7 +85,7 @@ function renderRecurrings(): void {
     const container = document.getElementById('recurring-content');
     if (!container) return;
 
-    const recurrings = loadRecurrings();
+    const recurrings = storeGet('recurringItems');
     const monthlyTotal = calcMonthlySubscriptionCost(recurrings);
     const upcoming = getUpcomingRenewals(recurrings, 7);
     const active = recurrings.filter(r => r.active);

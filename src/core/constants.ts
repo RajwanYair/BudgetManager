@@ -72,4 +72,7 @@ export const STORAGE_KEYS = {
     THEME: 'bm_theme',
     LOCALE: 'bm_locale',
     ONBOARDING_DONE: 'bm_onboarding_done',
+    RECURRINGITEMS: 'bm_recurring',
+    SPLITS: 'bm_splits',
+    FRIENDS: 'bm_friends',
 } as const;

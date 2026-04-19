@@ -17,6 +17,9 @@ export const DEFAULT_STORE: StoreState = {
     goals: [],
     gamification: DEFAULT_GAMIFICATION,
     config: { ...DEFAULT_CONFIG },
+    recurringItems: [],
+    splits: [],
+    friends: [],
 };
 
 export function getDefaultConfig(): AppConfig {

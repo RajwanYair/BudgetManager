@@ -21,6 +21,9 @@ export function loadState(): StoreState {
         goals: loadSlice('goals'),
         gamification: loadSlice('gamification'),
         config: loadSlice('config'),
+        recurringItems: loadSlice('recurringItems'),
+        splits: loadSlice('splits'),
+        friends: loadSlice('friends'),
     };
 }
 

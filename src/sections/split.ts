@@ -9,28 +9,8 @@ import { createEqualSplit, createCustomSplit, markPaid, markUnpaid, totalOwed, v
 import { formatCurrency } from '../utils/currency.js';
 import type { SplitExpense, Friend } from '../types/split.js';
 
-const SPLITS_KEY = 'bm_splits';
-const FRIENDS_KEY = 'bm_friends';
-
-function loadSplits(): SplitExpense[] {
-    try {
-        return JSON.parse(localStorage.getItem(SPLITS_KEY) ?? '[]') as SplitExpense[];
-    } catch { return []; }
-}
-
-function saveSplits(splits: SplitExpense[]): void {
-    localStorage.setItem(SPLITS_KEY, JSON.stringify(splits));
-}
-
-function loadFriends(): Friend[] {
-    try {
-        return JSON.parse(localStorage.getItem(FRIENDS_KEY) ?? '[]') as Friend[];
-    } catch { return []; }
-}
-
-function saveFriends(friends: Friend[]): void {
-    localStorage.setItem(FRIENDS_KEY, JSON.stringify(friends));
-}
+// Data for splits and friends now lives in the reactive store (storeGet/storeSet).
+// Legacy localStorage keys 'bm_splits' and 'bm_friends' kept for reference only.
 
 export function mount(): void {
     renderSplits();
@@ -55,18 +35,18 @@ export function mount(): void {
 
         const config = storeGet('config');
         const split = createEqualSplit(title, amount, names, config.userName || names[0]!);
-        const splits = loadSplits();
-        splits.unshift(split);
-        saveSplits(splits);
+        const splits = [split, ...storeGet('splits')];
+        storeSet('splits', splits);
 
         // Add new friends
-        const friends = loadFriends();
+        const friends = storeGet('friends');
+        const newFriends = [...friends];
         for (const name of names) {
-            if (!friends.find(f => f.name === name)) {
-                friends.push({ id: crypto.randomUUID(), name, addedAt: new Date().toISOString() });
+            if (!newFriends.find(f => f.name === name)) {
+                newFriends.push({ id: crypto.randomUUID(), name, addedAt: new Date().toISOString() });
             }
         }
-        saveFriends(friends);
+        storeSet('friends', newFriends);
 
         showToast('✅ ' + t('split_created'));
         renderSplits();
@@ -77,12 +57,12 @@ export function mount(): void {
         const name = target.dataset['name'];
         if (!splitId || !name) return;
 
-        const splits = loadSplits();
+        const splits = [...storeGet('splits')];
         const idx = splits.findIndex(s => s.id === splitId);
         if (idx === -1) return;
 
         splits[idx] = markPaid(splits[idx]!, name);
-        saveSplits(splits);
+        storeSet('splits', splits);
         renderSplits();
         showToast('✅ ' + t('split_settled'));
     });
@@ -92,18 +72,18 @@ export function mount(): void {
         const name = target.dataset['name'];
         if (!splitId || !name) return;
 
-        const splits = loadSplits();
+        const splits = [...storeGet('splits')];
         const idx = splits.findIndex(s => s.id === splitId);
         if (idx === -1) return;
 
         splits[idx] = markUnpaid(splits[idx]!, name);
-        saveSplits(splits);
+        storeSet('splits', splits);
         renderSplits();
     });
 
     onAction('share-split', (target) => {
         const splitId = target.dataset['splitId'];
-        const splits = loadSplits();
+        const splits = storeGet('splits');
         const split = splits.find(s => s.id === splitId);
         if (!split) return;
 
@@ -131,7 +111,7 @@ function renderSplits(): void {
     const container = document.getElementById('split-content');
     if (!container) return;
 
-    const splits = loadSplits();
+    const splits = storeGet('splits');
 
     if (splits.length === 0) {
         container.innerHTML = `
@@ -188,7 +168,7 @@ function renderSplitCard(split: SplitExpense): string {
 }
 
 function renderAddSplitForm(): void {
-    const friends = loadFriends();
+    const friends = storeGet('friends');
     const friendsSuggestion = friends.length > 0
         ? `<p style="font-size:var(--font-size-xs);color:var(--text-secondary);margin-top:var(--sp-1)">${t('recent_friends')}: ${friends.map(f => f.name).join(', ')}</p>`
         : '';

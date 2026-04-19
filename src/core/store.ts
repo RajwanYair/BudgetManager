@@ -1,6 +1,8 @@
 import type { Transaction, Budget, Goal } from '../types/budget.js';
 import type { GamificationState } from '../types/gamification.js';
 import type { AppConfig } from '../types/config.js';
+import type { RecurringTransaction } from '../types/recurring.js';
+import type { SplitExpense, Friend } from '../types/split.js';
 import { STORAGE_KEYS } from './constants.js';
 
 export interface StoreState {
@@ -9,6 +11,9 @@ export interface StoreState {
     goals: Goal[];
     gamification: GamificationState;
     config: AppConfig;
+    recurringItems: RecurringTransaction[];
+    splits: SplitExpense[];
+    friends: Friend[];
 }
 
 type Listener<K extends keyof StoreState> = (value: StoreState[K], key: K) => void;
