@@ -8,14 +8,10 @@ import type { Transaction } from '../types/budget.js';
 
 const STORAGE_KEY = 'bm_family_group';
 
-/** Generate a 6-char invite code */
+/** Generate a 6-char invite code using crypto.randomUUID for unbiased randomness */
 export function generateInviteCode(): string {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no ambiguous: 0/O, 1/I
-    let code = '';
-    for (let i = 0; i < 6; i++) {
-        code += chars[Math.floor(Math.random() * chars.length)];
-    }
-    return code;
+    // Use hex chars from UUID — already unbiased random
+    return crypto.randomUUID().replace(/-/g, '').slice(0, 6).toUpperCase();
 }
 
 /** Create a new family group */
@@ -99,7 +95,7 @@ export function memberMonthlySpending(
     return transactions
         .filter(t =>
             t.type === 'expense' &&
-            (t as Transaction & { memberId?: string }).memberId === memberId &&
+            t.memberId === memberId &&
             new Date(t.date).getFullYear() === year &&
             new Date(t.date).getMonth() + 1 === month,
         )

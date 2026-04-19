@@ -11,6 +11,7 @@ export interface Transaction {
     recurring: boolean;
     currency: CurrencyCode;  // original entry currency
     receiptImage?: string;   // IDB key for receipt blob
+    memberId?: string;       // optional family member association
 }
 
 export interface Budget {

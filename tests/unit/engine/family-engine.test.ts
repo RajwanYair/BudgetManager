@@ -20,7 +20,13 @@ import type { Transaction } from '../../../src/types/budget.js';
 
 describe('family-engine', () => {
     beforeEach(() => {
-        vi.stubGlobal('crypto', { randomUUID: () => 'uuid-' + Math.random().toString(36).slice(2) });
+        let counter = 0;
+        vi.stubGlobal('crypto', {
+            randomUUID: () => {
+                counter++;
+                return `aabbccdd-eeff-${String(counter).padStart(4, '0')}-8899-aabbccddeeff`;
+            },
+        });
         vi.stubGlobal('localStorage', (() => {
             const m = new Map<string, string>();
             return {
@@ -37,7 +43,7 @@ describe('family-engine', () => {
     it('generateInviteCode returns 6-char string', () => {
         const code = generateInviteCode();
         expect(code).toHaveLength(6);
-        expect(/^[A-Z2-9]{6}$/.test(code)).toBe(true);
+        expect(/^[0-9A-F]{6}$/.test(code)).toBe(true);
     });
 
     it('createFamily creates group with owner', () => {
@@ -105,10 +111,10 @@ describe('family-engine', () => {
 
     it('memberMonthlySpending sums correctly', () => {
         const txs: Transaction[] = [
-            { id: '1', type: 'expense', amount: 100, category: 'food', date: '2026-04-10', note: '', currency: 'ILS', memberId: 'bob' } as Transaction & { memberId: string },
-            { id: '2', type: 'expense', amount: 200, category: 'food', date: '2026-04-15', note: '', currency: 'ILS', memberId: 'bob' } as Transaction & { memberId: string },
-            { id: '3', type: 'expense', amount: 50, category: 'food', date: '2026-04-20', note: '', currency: 'ILS', memberId: 'alice' } as Transaction & { memberId: string },
-            { id: '4', type: 'expense', amount: 300, category: 'food', date: '2026-05-01', note: '', currency: 'ILS', memberId: 'bob' } as Transaction & { memberId: string },
+            { id: '1', type: 'expense', amount: 100, category: 'food', date: '2026-04-10', note: '', currency: 'ILS', memberId: 'bob', tags: [], recurring: false },
+            { id: '2', type: 'expense', amount: 200, category: 'food', date: '2026-04-15', note: '', currency: 'ILS', memberId: 'bob', tags: [], recurring: false },
+            { id: '3', type: 'expense', amount: 50, category: 'food', date: '2026-04-20', note: '', currency: 'ILS', memberId: 'alice', tags: [], recurring: false },
+            { id: '4', type: 'expense', amount: 300, category: 'food', date: '2026-05-01', note: '', currency: 'ILS', memberId: 'bob', tags: [], recurring: false },
         ];
         expect(memberMonthlySpending(txs, 'bob', 2026, 4)).toBe(300);
         expect(memberMonthlySpending(txs, 'alice', 2026, 4)).toBe(50);
@@ -117,16 +123,16 @@ describe('family-engine', () => {
 
     it('isOverLimit detects exceeded limit', () => {
         const member = { id: 'bob', name: 'Bob', role: 'member' as const, joinedAt: 0, spendingLimit: 250, color: '#fff' };
-        const txs = [
-            { id: '1', type: 'expense', amount: 300, category: 'food', date: '2026-04-10', note: '', currency: 'ILS', memberId: 'bob' } as Transaction & { memberId: string },
+        const txs: Transaction[] = [
+            { id: '1', type: 'expense', amount: 300, category: 'food', date: '2026-04-10', note: '', currency: 'ILS', memberId: 'bob', tags: [], recurring: false },
         ];
         expect(isOverLimit(member, txs, 2026, 4)).toBe(true);
     });
 
     it('isOverLimit returns false for unlimited', () => {
         const member = { id: 'bob', name: 'Bob', role: 'member' as const, joinedAt: 0, spendingLimit: 0, color: '#fff' };
-        const txs = [
-            { id: '1', type: 'expense', amount: 9999, category: 'food', date: '2026-04-10', note: '', currency: 'ILS', memberId: 'bob' } as Transaction & { memberId: string },
+        const txs: Transaction[] = [
+            { id: '1', type: 'expense', amount: 9999, category: 'food', date: '2026-04-10', note: '', currency: 'ILS', memberId: 'bob', tags: [], recurring: false },
         ];
         expect(isOverLimit(member, txs, 2026, 4)).toBe(false);
     });
@@ -135,8 +141,8 @@ describe('family-engine', () => {
         let group = createFamily('Family', 'Alice');
         group = addMember(group, 'Bob');
         group = setSpendingLimit(group, group.members[1].id, 200);
-        const txs = [
-            { id: '1', type: 'expense', amount: 250, category: 'food', date: '2026-04-10', note: '', currency: 'ILS', memberId: group.members[1].id } as Transaction & { memberId: string },
+        const txs: Transaction[] = [
+            { id: '1', type: 'expense', amount: 250, category: 'food', date: '2026-04-10', note: '', currency: 'ILS', memberId: group.members[1].id, tags: [], recurring: false },
         ];
         const summary = familySpendingSummary(group, txs, 2026, 4);
         expect(summary).toHaveLength(2);
