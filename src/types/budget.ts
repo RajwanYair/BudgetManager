@@ -1,3 +1,5 @@
+import type { CurrencyCode } from './currency.js';
+
 export interface Transaction {
     id: string;
     date: string;            // ISO date string
@@ -7,6 +9,8 @@ export interface Transaction {
     note: string;
     tags: string[];
     recurring: boolean;
+    currency: CurrencyCode;  // original entry currency
+    receiptImage?: string;   // IDB key for receipt blob
 }
 
 export interface Budget {
