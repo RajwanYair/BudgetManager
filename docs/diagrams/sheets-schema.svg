@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 500" font-family="system-ui, sans-serif" font-size="12">
+  <title>BudgetManager Google Sheets Schema</title>
+
+  <rect width="780" height="500" fill="#fafafa"/>
+  <text x="390" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a2e">BudgetManager — Google Sheets Schema</text>
+  <text x="390" y="46" text-anchor="middle" font-size="11" fill="#666">Each tab maps to an Apps Script sheet. Row 1 is the header.</text>
+
+  <!-- Helper macro for table header -->
+  <!-- Transactions sheet -->
+  <rect x="30" y="60" width="340" height="28" rx="4" fill="#4361ee"/>
+  <text x="200" y="78" text-anchor="middle" fill="white" font-weight="bold">Transactions</text>
+
+  <rect x="30" y="88" width="340" height="22" fill="#e8eaf6"/>
+  <text x="200" y="103" text-anchor="middle" fill="#1a237e" font-size="11">id · date · amount · currency · category</text>
+  <rect x="30" y="110" width="340" height="22" fill="#f5f5ff"/>
+  <text x="200" y="125" text-anchor="middle" fill="#333" font-size="11">note · type (income/expense) · memberId</text>
+  <rect x="30" y="132" width="340" height="22" fill="#e8eaf6"/>
+  <text x="200" y="147" text-anchor="middle" fill="#333" font-size="11">recurringId · splitId · tags</text>
+
+  <!-- Budgets sheet -->
+  <rect x="410" y="60" width="340" height="28" rx="4" fill="#2e7d32"/>
+  <text x="580" y="78" text-anchor="middle" fill="white" font-weight="bold">Budgets</text>
+
+  <rect x="410" y="88" width="340" height="22" fill="#e8f5e9"/>
+  <text x="580" y="103" text-anchor="middle" fill="#1b5e20" font-size="11">id · category · limit · currency · period</text>
+  <rect x="410" y="110" width="340" height="22" fill="#f1f8e9"/>
+  <text x="580" y="125" text-anchor="middle" fill="#333" font-size="11">rollover · startDate · notes</text>
+
+  <!-- Goals sheet -->
+  <rect x="30" y="190" width="340" height="28" rx="4" fill="#e65100"/>
+  <text x="200" y="208" text-anchor="middle" fill="white" font-weight="bold">Goals</text>
+
+  <rect x="30" y="218" width="340" height="22" fill="#fff3e0"/>
+  <text x="200" y="233" text-anchor="middle" fill="#bf360c" font-size="11">id · name · targetAmount · currency</text>
+  <rect x="30" y="240" width="340" height="22" fill="#fbe9e7"/>
+  <text x="200" y="255" text-anchor="middle" fill="#333" font-size="11">currentAmount · deadline · emoji · notes</text>
+
+  <!-- Recurring sheet -->
+  <rect x="410" y="190" width="340" height="28" rx="4" fill="#6a1b9a"/>
+  <text x="580" y="208" text-anchor="middle" fill="white" font-weight="bold">Recurring</text>
+
+  <rect x="410" y="218" width="340" height="22" fill="#f3e5f5"/>
+  <text x="580" y="233" text-anchor="middle" fill="#4a148c" font-size="11">id · name · amount · currency · category</text>
+  <rect x="410" y="240" width="340" height="22" fill="#ede7f6"/>
+  <text x="580" y="255" text-anchor="middle" fill="#333" font-size="11">frequency · nextDate · lastTriggered · active</text>
+
+  <!-- FamilyMembers sheet -->
+  <rect x="30" y="318" width="340" height="28" rx="4" fill="#1565c0"/>
+  <text x="200" y="336" text-anchor="middle" fill="white" font-weight="bold">FamilyMembers</text>
+
+  <rect x="30" y="346" width="340" height="22" fill="#e3f2fd"/>
+  <text x="200" y="361" text-anchor="middle" fill="#0d47a1" font-size="11">id · name · role (owner/member/viewer)</text>
+  <rect x="30" y="368" width="340" height="22" fill="#e8f4fd"/>
+  <text x="200" y="383" text-anchor="middle" fill="#333" font-size="11">spendingLimit · currency · inviteCode</text>
+
+  <!-- SyncLog sheet -->
+  <rect x="410" y="318" width="340" height="28" rx="4" fill="#455a64"/>
+  <text x="580" y="336" text-anchor="middle" fill="white" font-weight="bold">SyncLog</text>
+
+  <rect x="410" y="346" width="340" height="22" fill="#eceff1"/>
+  <text x="580" y="361" text-anchor="middle" fill="#263238" font-size="11">id · timestamp · action · entityType</text>
+  <rect x="410" y="368" width="340" height="22" fill="#f5f5f5"/>
+  <text x="580" y="383" text-anchor="middle" fill="#333" font-size="11">entityId · userId · status</text>
+
+  <!-- Footer notes -->
+  <rect x="30" y="430" width="720" height="48" rx="6" fill="#fff9c4" stroke="#f9a825" stroke-width="1"/>
+  <text x="390" y="449" text-anchor="middle" fill="#333" font-size="11">Apps Script endpoint: Code.gs — reads/writes via Sheets API v4.</text>
+  <text x="390" y="468" text-anchor="middle" fill="#555" font-size="10">All writes are batched. Sync queue in IDB flushes on reconnect. Conflict resolution: last-write-wins on timestamp.</text>
+</svg>

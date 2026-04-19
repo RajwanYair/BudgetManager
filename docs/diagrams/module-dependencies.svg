@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" font-family="system-ui, sans-serif" font-size="12">
+  <title>BudgetManager Module Dependencies</title>
+  <defs>
+    <marker id="dep" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#888"/>
+    </marker>
+  </defs>
+
+  <rect width="820" height="520" fill="#fafafa"/>
+  <text x="410" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a2e">BudgetManager — Module Dependency Graph</text>
+  <text x="410" y="46" text-anchor="middle" font-size="11" fill="#666">Arrows point from importer to dependency. Engine layer has no outbound deps to sections/services.</text>
+
+  <!-- ── main.ts ──────────────────────────────────────────── -->
+  <rect x="340" y="60" width="140" height="38" rx="6" fill="#4361ee"/>
+  <text x="410" y="83" text-anchor="middle" fill="white" font-weight="bold">main.ts</text>
+
+  <!-- ── sections (depends on core, engine, utils) ─────────── -->
+  <rect x="30" y="160" width="280" height="38" rx="6" fill="#e65100"/>
+  <text x="170" y="183" text-anchor="middle" fill="white">sections/ (10 modules)</text>
+
+  <!-- ── engine (depends on utils, types only) ──────────────── -->
+  <rect x="510" y="160" width="280" height="38" rx="6" fill="#2e7d32"/>
+  <text x="650" y="183" text-anchor="middle" fill="white">engine/ (14 modules)</text>
+
+  <!-- ── services (depends on core, utils) ──────────────────── -->
+  <rect x="30" y="270" width="280" height="38" rx="6" fill="#6a1b9a"/>
+  <text x="170" y="293" text-anchor="middle" fill="white">services/ (6 modules)</text>
+
+  <!-- ── core ────────────────────────────────────────────── -->
+  <rect x="280" y="380" width="260" height="38" rx="6" fill="#1565c0"/>
+  <text x="410" y="403" text-anchor="middle" fill="white">core/ (store, events, nav, i18n, dom…)</text>
+
+  <!-- ── utils + types ───────────────────────────────────── -->
+  <rect x="140" y="460" width="180" height="38" rx="6" fill="#455a64"/>
+  <text x="230" y="483" text-anchor="middle" fill="white">utils/ + types/</text>
+
+  <!-- ── Arrows ──────────────────────────────────────────── -->
+  <!-- main → sections -->
+  <line x1="390" y1="98" x2="210" y2="158" stroke="#888" stroke-width="1.5" marker-end="url(#dep)"/>
+  <!-- main → engine -->
+  <line x1="430" y1="98" x2="610" y2="158" stroke="#888" stroke-width="1.5" marker-end="url(#dep)"/>
+  <!-- main → core -->
+  <line x1="410" y1="98" x2="410" y2="378" stroke="#888" stroke-width="1.5" marker-end="url(#dep)" stroke-dasharray="5,3"/>
+
+  <!-- sections → core -->
+  <line x1="200" y1="198" x2="360" y2="378" stroke="#888" stroke-width="1.5" marker-end="url(#dep)"/>
+  <!-- sections → engine -->
+  <line x1="310" y1="179" x2="508" y2="179" stroke="#888" stroke-width="1.5" marker-end="url(#dep)"/>
+  <!-- sections → utils -->
+  <line x1="170" y1="198" x2="200" y2="458" stroke="#888" stroke-width="1.5" marker-end="url(#dep)" stroke-dasharray="5,3"/>
+
+  <!-- engine → utils/types -->
+  <line x1="650" y1="198" x2="320" y2="458" stroke="#888" stroke-width="1.5" marker-end="url(#dep)"/>
+
+  <!-- services → core -->
+  <line x1="200" y1="308" x2="350" y2="378" stroke="#888" stroke-width="1.5" marker-end="url(#dep)"/>
+  <!-- services → utils -->
+  <line x1="170" y1="308" x2="200" y2="458" stroke="#888" stroke-width="1.5" marker-end="url(#dep)" stroke-dasharray="5,3"/>
+
+  <!-- core → utils/types -->
+  <line x1="390" y1="418" x2="290" y2="458" stroke="#888" stroke-width="1.5" marker-end="url(#dep)"/>
+
+  <!-- ── Forbidden dependency labels ────────────────────────── -->
+  <rect x="530" y="260" width="260" height="70" rx="6" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.5"/>
+  <text x="660" y="278" text-anchor="middle" fill="#e65100" font-weight="bold" font-size="11">No deps allowed:</text>
+  <text x="660" y="294" text-anchor="middle" fill="#555" font-size="10">engine/ → sections/ (DOM)</text>
+  <text x="660" y="309" text-anchor="middle" fill="#555" font-size="10">engine/ → services/ (I/O)</text>
+  <text x="660" y="324" text-anchor="middle" fill="#555" font-size="10">engine/ → core/store (side effects)</text>
+</svg>

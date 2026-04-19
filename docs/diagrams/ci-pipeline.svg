@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 540" font-family="system-ui, sans-serif" font-size="12">
+  <title>BudgetManager CI/CD Pipeline</title>
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <rect width="820" height="540" fill="#fafafa"/>
+  <text x="410" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a2e">BudgetManager — CI/CD Pipeline</text>
+
+  <!-- ── Trigger row ─────────────────────────────────────────────── -->
+  <text x="410" y="52" text-anchor="middle" fill="#555" font-size="11">Triggers</text>
+
+  <rect x="30"  y="60" width="120" height="36" rx="6" fill="#4361ee"/>
+  <text x="90"  y="82" text-anchor="middle" fill="white" font-size="11">push / PR → main</text>
+
+  <rect x="165" y="60" width="120" height="36" rx="6" fill="#4361ee"/>
+  <text x="225" y="82" text-anchor="middle" fill="white" font-size="11">tag v*.*.*</text>
+
+  <rect x="300" y="60" width="120" height="36" rx="6" fill="#4361ee"/>
+  <text x="360" y="82" text-anchor="middle" fill="white" font-size="11">schedule (weekly)</text>
+
+  <rect x="435" y="60" width="120" height="36" rx="6" fill="#4361ee"/>
+  <text x="495" y="82" text-anchor="middle" fill="white" font-size="11">dependabot PR</text>
+
+  <rect x="570" y="60" width="120" height="36" rx="6" fill="#4361ee"/>
+  <text x="630" y="82" text-anchor="middle" fill="white" font-size="11">workflow_dispatch</text>
+
+  <!-- ── ci.yml jobs ──────────────────────────────────────────────── -->
+  <rect x="20" y="135" width="500" height="160" rx="8" fill="#e8f4fd" stroke="#90c4e8" stroke-width="1.5"/>
+  <text x="40" y="155" font-weight="bold" fill="#1565c0">ci.yml — push / PR to main</text>
+
+  <rect x="40"  y="163" width="90"  height="32" rx="5" fill="#1565c0"/>
+  <text x="85"  y="183" text-anchor="middle" fill="white" font-size="11">Lint (JS+CSS)</text>
+
+  <line x1="130" y1="179" x2="148" y2="179" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="150" y="163" width="90"  height="32" rx="5" fill="#1565c0"/>
+  <text x="195" y="183" text-anchor="middle" fill="white" font-size="11">i18n parity</text>
+
+  <line x1="240" y1="179" x2="258" y2="179" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="260" y="163" width="90"  height="32" rx="5" fill="#1565c0"/>
+  <text x="305" y="181" text-anchor="middle" fill="white" font-size="11">Tests</text>
+  <text x="305" y="193" text-anchor="middle" fill="#bbdefb" font-size="9">coverage ≥ 80%</text>
+
+  <line x1="350" y1="179" x2="368" y2="179" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="370" y="163" width="90"  height="32" rx="5" fill="#1565c0"/>
+  <text x="415" y="181" text-anchor="middle" fill="white" font-size="11">Build</text>
+  <text x="415" y="193" text-anchor="middle" fill="#bbdefb" font-size="9">&lt; 30 KB gzip</text>
+
+  <!-- deploy fork -->
+  <line x1="415" y1="197" x2="415" y2="230" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="330" y="232" width="170" height="36" rx="5" fill="#0d47a1"/>
+  <text x="415" y="250" text-anchor="middle" fill="white" font-size="11">Deploy GitHub Pages</text>
+  <text x="415" y="263" text-anchor="middle" fill="#90caf9" font-size="9">main branch only</text>
+
+  <!-- ── codeql.yml ──────────────────────────────────────────────── -->
+  <rect x="20" y="318" width="230" height="90" rx="8" fill="#fce4ec" stroke="#f48fb1" stroke-width="1.5"/>
+  <text x="40" y="338" font-weight="bold" fill="#880e4f">codeql.yml</text>
+  <text x="40" y="354" fill="#555" font-size="11">CodeQL JS/TS scan</text>
+  <rect x="40" y="362" width="190" height="28" rx="5" fill="#880e4f"/>
+  <text x="135" y="380" text-anchor="middle" fill="white" font-size="11">Security analysis → SARIF</text>
+
+  <!-- ── release.yml ─────────────────────────────────────────────── -->
+  <rect x="270" y="318" width="270" height="90" rx="8" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/>
+  <text x="290" y="338" font-weight="bold" fill="#2e7d32">release.yml — tag v*.*.*</text>
+  <text x="290" y="354" fill="#555" font-size="11">Test → Build → Zip dist</text>
+  <rect x="290" y="362" width="230" height="28" rx="5" fill="#2e7d32"/>
+  <text x="405" y="380" text-anchor="middle" fill="white" font-size="11">GitHub Release + artifact upload</text>
+
+  <!-- ── dependabot-automerge ────────────────────────────────────── -->
+  <rect x="560" y="318" width="240" height="90" rx="8" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.5"/>
+  <text x="580" y="338" font-weight="bold" fill="#e65100">dependabot-automerge.yml</text>
+  <text x="580" y="354" fill="#555" font-size="11">Dependabot PRs</text>
+  <rect x="580" y="362" width="200" height="28" rx="5" fill="#e65100"/>
+  <text x="680" y="380" text-anchor="middle" fill="white" font-size="11">Auto-merge patch + minor dev</text>
+
+  <!-- ── labeler.yml ─────────────────────────────────────────────── -->
+  <rect x="270" y="428" width="270" height="80" rx="8" fill="#f3e5f5" stroke="#ce93d8" stroke-width="1.5"/>
+  <text x="290" y="448" font-weight="bold" fill="#6a1b9a">labeler.yml — any PR</text>
+  <rect x="290" y="456" width="230" height="28" rx="5" fill="#6a1b9a"/>
+  <text x="405" y="474" text-anchor="middle" fill="white" font-size="11">Apply area: labels by changed paths</text>
+
+  <!-- ── Legend ──────────────────────────────────────────────────── -->
+  <text x="30" y="526" fill="#555" font-size="11">All jobs run on ubuntu-24.04 · Node 22 · timeout-minutes: 20</text>
+</svg>

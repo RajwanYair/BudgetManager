@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" font-family="system-ui, sans-serif" font-size="13">
+  <title>BudgetManager Architecture</title>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="620" fill="#fafafa"/>
+
+  <!-- Title -->
+  <text x="450" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a1a2e">BudgetManager — Architecture Overview</text>
+
+  <!-- ── Entry Point ─────────────────────────────────────────────────── -->
+  <rect x="370" y="55" width="160" height="40" rx="6" fill="#4361ee" stroke="none"/>
+  <text x="450" y="79" text-anchor="middle" fill="white" font-weight="bold">main.ts</text>
+  <text x="450" y="92" text-anchor="middle" fill="#c7d0ff" font-size="10">bootstrap / section lifecycle</text>
+
+  <!-- ── Core Layer ──────────────────────────────────────────────────── -->
+  <rect x="50" y="130" width="800" height="130" rx="8" fill="#e8f4fd" stroke="#90c4e8" stroke-width="1.5"/>
+  <text x="70" y="150" font-weight="bold" fill="#1565c0">Core (src/core/)</text>
+
+  <rect x="70"  y="158" width="100" height="34" rx="4" fill="#1565c0"/>
+  <text x="120" y="179" text-anchor="middle" fill="white" font-size="11">store.ts</text>
+
+  <rect x="185" y="158" width="100" height="34" rx="4" fill="#1565c0"/>
+  <text x="235" y="179" text-anchor="middle" fill="white" font-size="11">events.ts</text>
+
+  <rect x="300" y="158" width="100" height="34" rx="4" fill="#1565c0"/>
+  <text x="350" y="179" text-anchor="middle" fill="white" font-size="11">nav.ts</text>
+
+  <rect x="415" y="158" width="100" height="34" rx="4" fill="#1565c0"/>
+  <text x="465" y="179" text-anchor="middle" fill="white" font-size="11">i18n.ts</text>
+
+  <rect x="530" y="158" width="100" height="34" rx="4" fill="#1565c0"/>
+  <text x="580" y="179" text-anchor="middle" fill="white" font-size="11">template-loader</text>
+
+  <rect x="645" y="158" width="100" height="34" rx="4" fill="#1565c0"/>
+  <text x="695" y="179" text-anchor="middle" fill="white" font-size="11">dom.ts / ui.ts</text>
+
+  <text x="70" y="224" fill="#1565c0" font-size="10">Also: config.ts · constants.ts · defaults.ts · onboarding-state.ts · pwa-install.ts · sw-register.ts · theme-scheduler.ts</text>
+
+  <!-- ── Sections Layer ─────────────────────────────────────────────── -->
+  <rect x="50" y="295" width="380" height="130" rx="8" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.5"/>
+  <text x="70" y="315" font-weight="bold" fill="#e65100">Sections (src/sections/) — DOM + UX</text>
+
+  <rect x="70"  y="323" width="80" height="28" rx="4" fill="#e65100"/>
+  <text x="110" y="341" text-anchor="middle" fill="white" font-size="10">dashboard</text>
+  <rect x="160" y="323" width="80" height="28" rx="4" fill="#e65100"/>
+  <text x="200" y="341" text-anchor="middle" fill="white" font-size="10">transactions</text>
+  <rect x="250" y="323" width="80" height="28" rx="4" fill="#e65100"/>
+  <text x="290" y="341" text-anchor="middle" fill="white" font-size="10">budgets</text>
+  <rect x="340" y="323" width="72" height="28" rx="4" fill="#e65100"/>
+  <text x="376" y="341" text-anchor="middle" fill="white" font-size="10">goals</text>
+
+  <rect x="70"  y="358" width="80" height="28" rx="4" fill="#e65100"/>
+  <text x="110" y="376" text-anchor="middle" fill="white" font-size="10">analytics</text>
+  <rect x="160" y="358" width="80" height="28" rx="4" fill="#e65100"/>
+  <text x="200" y="376" text-anchor="middle" fill="white" font-size="10">recurring</text>
+  <rect x="250" y="358" width="80" height="28" rx="4" fill="#e65100"/>
+  <text x="290" y="376" text-anchor="middle" fill="white" font-size="10">split</text>
+  <rect x="340" y="358" width="72" height="28" rx="4" fill="#e65100"/>
+  <text x="376" y="376" text-anchor="middle" fill="white" font-size="10">settings…</text>
+
+  <!-- ── Engine Layer ───────────────────────────────────────────────── -->
+  <rect x="460" y="295" width="390" height="130" rx="8" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/>
+  <text x="480" y="315" font-weight="bold" fill="#2e7d32">Engine (src/engine/) — Pure Logic</text>
+
+  <rect x="480" y="323" width="90" height="28" rx="4" fill="#2e7d32"/>
+  <text x="525" y="341" text-anchor="middle" fill="white" font-size="10">budget-engine</text>
+  <rect x="578" y="323" width="90" height="28" rx="4" fill="#2e7d32"/>
+  <text x="623" y="341" text-anchor="middle" fill="white" font-size="10">goal-engine</text>
+  <rect x="676" y="323" width="90" height="28" rx="4" fill="#2e7d32"/>
+  <text x="721" y="341" text-anchor="middle" fill="white" font-size="10">insights-engine</text>
+
+  <rect x="480" y="358" width="90" height="28" rx="4" fill="#2e7d32"/>
+  <text x="525" y="376" text-anchor="middle" fill="white" font-size="10">debt-engine</text>
+  <rect x="578" y="358" width="90" height="28" rx="4" fill="#2e7d32"/>
+  <text x="623" y="376" text-anchor="middle" fill="white" font-size="10">split-engine</text>
+  <rect x="676" y="358" width="90" height="28" rx="4" fill="#2e7d32"/>
+  <text x="721" y="376" text-anchor="middle" fill="white" font-size="10">recurring…</text>
+
+  <!-- ── Services Layer ─────────────────────────────────────────────── -->
+  <rect x="50" y="460" width="380" height="110" rx="8" fill="#f3e5f5" stroke="#ce93d8" stroke-width="1.5"/>
+  <text x="70" y="480" font-weight="bold" fill="#6a1b9a">Services (src/services/) — Side Effects</text>
+
+  <rect x="70"  y="488" width="76" height="28" rx="4" fill="#6a1b9a"/>
+  <text x="108" y="506" text-anchor="middle" fill="white" font-size="10">sheets.ts</text>
+  <rect x="154" y="488" width="76" height="28" rx="4" fill="#6a1b9a"/>
+  <text x="192" y="506" text-anchor="middle" fill="white" font-size="10">auth.ts</text>
+  <rect x="238" y="488" width="76" height="28" rx="4" fill="#6a1b9a"/>
+  <text x="276" y="506" text-anchor="middle" fill="white" font-size="10">notifications</text>
+  <rect x="322" y="488" width="92" height="28" rx="4" fill="#6a1b9a"/>
+  <text x="368" y="506" text-anchor="middle" fill="white" font-size="10">csv-import…</text>
+
+  <!-- ── Utils + Types ──────────────────────────────────────────────── -->
+  <rect x="460" y="460" width="390" height="110" rx="8" fill="#fce4ec" stroke="#f48fb1" stroke-width="1.5"/>
+  <text x="480" y="480" font-weight="bold" fill="#880e4f">Utils + Types (src/utils/ · src/types/)</text>
+
+  <rect x="480" y="488" width="76" height="28" rx="4" fill="#880e4f"/>
+  <text x="518" y="506" text-anchor="middle" fill="white" font-size="10">currency.ts</text>
+  <rect x="564" y="488" width="76" height="28" rx="4" fill="#880e4f"/>
+  <text x="602" y="506" text-anchor="middle" fill="white" font-size="10">sanitize.ts</text>
+  <rect x="648" y="488" width="76" height="28" rx="4" fill="#880e4f"/>
+  <text x="686" y="506" text-anchor="middle" fill="white" font-size="10">validators.ts</text>
+  <rect x="732" y="488" width="96" height="28" rx="4" fill="#880e4f"/>
+  <text x="780" y="506" text-anchor="middle" fill="white" font-size="10">date · share…</text>
+
+  <!-- ── Legend ─────────────────────────────────────────────────────── -->
+  <text x="70" y="598" fill="#555" font-size="11">Arrows: dependency direction (caller → callee). Engine layer has no DOM or storage access.</text>
+
+  <!-- ── Arrows ─────────────────────────────────────────────────────── -->
+  <!-- main → core -->
+  <line x1="450" y1="95" x2="450" y2="128" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- core → sections -->
+  <line x1="240" y1="262" x2="240" y2="293" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- core → engine -->
+  <line x1="660" y1="262" x2="660" y2="293" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- sections → engine -->
+  <line x1="430" y1="360" x2="458" y2="360" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- sections → services -->
+  <line x1="240" y1="427" x2="240" y2="458" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>
