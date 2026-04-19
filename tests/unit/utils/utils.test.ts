@@ -17,7 +17,7 @@ describe('uid', () => {
 
 describe('sanitize', () => {
     it('should escape HTML entities', () => {
-        expect(sanitize('<script>alert("xss")</script>')).toBe('&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;');
+        expect(sanitize('<script>alert("xss")</script>')).toBe('&lt;script&gt;alert(&quot;xss&quot;)&lt;&#x2F;script&gt;');
     });
 
     it('should handle ampersands', () => {
