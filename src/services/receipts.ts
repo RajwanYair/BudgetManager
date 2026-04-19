@@ -6,7 +6,8 @@
 
 const IDB_NAME = 'BudgetManagerReceipts';
 const IDB_STORE = 'receipts';
-const IDB_VERSION = 1;
+const IDB_VERSION = 2;
+const IDB_IDX_TX = 'by_transactionId';
 
 export interface ReceiptRecord {
     id: string;
@@ -21,10 +22,16 @@ export interface ReceiptRecord {
 function openDB(): Promise<IDBDatabase> {
     return new Promise((resolve, reject) => {
         const req = indexedDB.open(IDB_NAME, IDB_VERSION);
-        req.onupgradeneeded = () => {
+        req.onupgradeneeded = (event) => {
             const db = req.result;
+            let store: IDBObjectStore;
             if (!db.objectStoreNames.contains(IDB_STORE)) {
-                db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+                store = db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+            } else {
+                store = (event.target as IDBOpenDBRequest).transaction!.objectStore(IDB_STORE);
+            }
+            if (!store.indexNames.contains(IDB_IDX_TX)) {
+                store.createIndex(IDB_IDX_TX, 'transactionId', { unique: false });
             }
         };
         req.onsuccess = () => resolve(req.result);
@@ -113,27 +120,13 @@ export async function getReceipt(id: string): Promise<ReceiptRecord | null> {
     });
 }
 
-/** Get receipt by transaction ID */
+/** Get receipt by transaction ID (uses secondary index for O(log n) lookup) */
 export async function getReceiptByTransaction(transactionId: string): Promise<ReceiptRecord | null> {
     const db = await openDB();
     return new Promise((resolve, reject) => {
         const tx = db.transaction(IDB_STORE, 'readonly');
-        const store = tx.objectStore(IDB_STORE);
-        const req = store.openCursor();
-        let found: ReceiptRecord | null = null;
-        req.onsuccess = () => {
-            const cursor = req.result;
-            if (cursor) {
-                const record = cursor.value as ReceiptRecord;
-                if (record.transactionId === transactionId) {
-                    found = record;
-                } else {
-                    cursor.continue();
-                    return;
-                }
-            }
-            resolve(found);
-        };
+        const req = tx.objectStore(IDB_STORE).index(IDB_IDX_TX).get(transactionId);
+        req.onsuccess = () => resolve(req.result as ReceiptRecord | null ?? null);
         req.onerror = () => reject(req.error);
     });
 }
@@ -149,20 +142,17 @@ export async function deleteReceipt(id: string): Promise<void> {
     });
 }
 
-/** Delete all receipts for a transaction */
+/** Delete all receipts for a transaction (uses secondary index for efficient bulk delete) */
 export async function deleteReceiptsByTransaction(transactionId: string): Promise<void> {
     const db = await openDB();
     return new Promise((resolve, reject) => {
         const tx = db.transaction(IDB_STORE, 'readwrite');
         const store = tx.objectStore(IDB_STORE);
-        const req = store.openCursor();
+        const req = store.index(IDB_IDX_TX).openCursor(IDBKeyRange.only(transactionId));
         req.onsuccess = () => {
             const cursor = req.result;
             if (cursor) {
-                const record = cursor.value as ReceiptRecord;
-                if (record.transactionId === transactionId) {
-                    cursor.delete();
-                }
+                cursor.delete();
                 cursor.continue();
             }
         };
