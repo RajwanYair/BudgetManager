@@ -7,12 +7,13 @@ import { createStore, storeSubscribe } from './core/store.js';
 import { initEvents, onAction } from './core/events.js';
 import { initNav, onNav, navigateTo } from './core/nav.js';
 import { loadState, saveSlice } from './core/state.js';
-import { initTheme, toggleTheme, showToast } from './core/ui.js';
+import { initTheme, toggleTheme, hideModal, showToast } from './core/ui.js';
 import { loadSection } from './core/template-loader.js';
 import { registerSW } from './core/sw-register.js';
 import { initI18n } from './core/i18n.js';
 import { SECTIONS } from './core/constants.js';
 import type { SectionName } from './core/constants.js';
+import { isOnboardingDone } from './sections/onboarding.js';
 
 /* ── Bootstrap ── */
 
@@ -61,6 +62,7 @@ void initI18n();
 
 // Action handlers
 onAction('toggle-theme', () => toggleTheme());
+onAction('close-modal', () => hideModal());
 onAction('quick-add', () => {
     navigateTo(SECTIONS.TRANSACTIONS);
     // Will trigger add form once section mounts
@@ -70,8 +72,10 @@ onAction('quick-add', () => {
     }, 100);
 });
 
-// Load initial section
-const initialSection = (window.location.hash.slice(1) || SECTIONS.DASHBOARD) as SectionName;
+// Load initial section — redirect to onboarding if not done
+const initialSection = isOnboardingDone()
+    ? ((window.location.hash.slice(1) || SECTIONS.DASHBOARD) as SectionName)
+    : SECTIONS.ONBOARDING;
 void loadSectionModule(initialSection).then(() => {
-    showToast('💰 ברוכים הבאים!', 2000);
+    if (isOnboardingDone()) showToast('💰 ברוכים הבאים!', 2000);
 });
