@@ -1,5 +1,5 @@
 import { storeGet, storeSet } from '../core/store.js';
-import { onAction } from '../core/events.js';
+import { onAction, offAction } from '../core/events.js';
 import { showToast, showModal, hideModal, setTheme } from '../core/ui.js';
 import { setLocale, getLocale, t } from '../core/i18n.js';
 import { clearState } from '../core/state.js';
@@ -57,7 +57,17 @@ export function mount(): void {
 }
 
 export function unmount(): void {
-    // no-op
+    offAction('set-theme-light');
+    offAction('set-theme-dark');
+    offAction('set-theme-amoled');
+    offAction('set-theme-auto');
+    offAction('set-lang-he');
+    offAction('set-lang-en');
+    offAction('export-csv');
+    offAction('export-json');
+    offAction('clear-data-confirm');
+    offAction('do-clear-data');
+    offAction('set-currency');
 }
 
 function renderSettings(): void {

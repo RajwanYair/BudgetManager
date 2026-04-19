@@ -1,5 +1,5 @@
 import { storeGet, storeSet } from '../core/store.js';
-import { onAction } from '../core/events.js';
+import { onAction, offAction } from '../core/events.js';
 import { showToast } from '../core/ui.js';
 import { navigateTo } from '../core/nav.js';
 import { EXPENSE_CATEGORIES, STORAGE_KEYS, SECTIONS } from '../core/constants.js';
@@ -165,4 +165,9 @@ export function mount(): void {
 
 export function unmount(): void {
     _currentStep = 0;
+    offAction('onb-next');
+    offAction('onb-back');
+    offAction('onb-toggle-category');
+    offAction('onb-skip');
+    offAction('onb-finish');
 }

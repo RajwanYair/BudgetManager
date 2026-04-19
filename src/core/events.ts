@@ -7,6 +7,11 @@ export function onAction(action: string, handler: ActionHandler): void {
     handlers.set(action, handler);
 }
 
+/** Unregister a data-action handler */
+export function offAction(action: string): void {
+    handlers.delete(action);
+}
+
 /** Initialize event delegation on a root element */
 export function initEvents(root: HTMLElement = document.body): void {
     root.addEventListener('click', (e) => {

@@ -1,5 +1,5 @@
 import { storeGet, storeSet, storeSubscribe } from '../core/store.js';
-import { onAction } from '../core/events.js';
+import { onAction, offAction } from '../core/events.js';
 import { showModal, hideModal, showToast } from '../core/ui.js';
 import { sanitize } from '../utils/sanitize.js';
 import { isValidAmount } from '../utils/validators.js';
@@ -204,4 +204,11 @@ export function mount(): void {
 export function unmount(): void {
     _unsub?.();
     _unsub = null;
+    offAction('open-add-goal');
+    offAction('select-goal-icon');
+    offAction('save-goal');
+    offAction('fund-goal');
+    offAction('confirm-fund');
+    offAction('toggle-goal-status');
+    offAction('delete-goal');
 }

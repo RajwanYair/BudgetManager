@@ -1,5 +1,5 @@
 import { storeGet, storeSet, storeSubscribe } from '../core/store.js';
-import { onAction } from '../core/events.js';
+import { onAction, offAction } from '../core/events.js';
 import { showModal, hideModal, showToast } from '../core/ui.js';
 import { sanitize } from '../utils/sanitize.js';
 import { isValidAmount, isValidString } from '../utils/validators.js';
@@ -217,4 +217,10 @@ export function unmount(): void {
     _unsubscribe = null;
     _currentFilter = 'all';
     _searchQuery = '';
+    offAction('open-add-transaction');
+    offAction('set-tx-type');
+    offAction('select-category');
+    offAction('save-transaction');
+    offAction('delete-transaction');
+    offAction('close-modal');
 }

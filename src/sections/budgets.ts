@@ -1,5 +1,5 @@
 import { storeGet, storeSet, storeSubscribe } from '../core/store.js';
-import { onAction } from '../core/events.js';
+import { onAction, offAction } from '../core/events.js';
 import { showModal, hideModal, showToast } from '../core/ui.js';
 import { sanitize } from '../utils/sanitize.js';
 import { isValidAmount } from '../utils/validators.js';
@@ -175,4 +175,9 @@ export function unmount(): void {
     _unsubBudgets?.();
     _unsubTx = null;
     _unsubBudgets = null;
+    offAction('open-add-budget');
+    offAction('select-budget-category');
+    offAction('set-budget-period');
+    offAction('save-budget');
+    offAction('delete-budget');
 }

@@ -2,7 +2,7 @@
  * Recurring transactions section — manage subscriptions and recurring payments.
  */
 import { storeGet, storeSet } from '../core/store.js';
-import { onAction } from '../core/events.js';
+import { onAction, offAction } from '../core/events.js';
 import { showToast, showModal, hideModal } from '../core/ui.js';
 import { t } from '../core/i18n.js';
 import { formatCurrency } from '../utils/currency.js';
@@ -88,7 +88,10 @@ export function mount(): void {
 }
 
 export function unmount(): void {
-    // no-op
+    offAction('open-add-recurring');
+    offAction('submit-recurring');
+    offAction('toggle-recurring');
+    offAction('delete-recurring');
 }
 
 function renderRecurrings(): void {

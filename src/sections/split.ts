@@ -2,7 +2,7 @@
  * Split expenses section — create, view, settle splits.
  */
 import { storeGet, storeSet } from '../core/store.js';
-import { onAction } from '../core/events.js';
+import { onAction, offAction } from '../core/events.js';
 import { showToast, showModal, hideModal } from '../core/ui.js';
 import { t } from '../core/i18n.js';
 import { createEqualSplit, createCustomSplit, markPaid, markUnpaid, totalOwed, validateSplit } from '../engine/split-engine.js';
@@ -120,7 +120,11 @@ export function mount(): void {
 }
 
 export function unmount(): void {
-    // no-op
+    offAction('open-add-split');
+    offAction('submit-split');
+    offAction('settle-participant');
+    offAction('unsettle-participant');
+    offAction('share-split');
 }
 
 function renderSplits(): void {
