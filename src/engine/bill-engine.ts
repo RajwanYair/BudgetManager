@@ -40,25 +40,19 @@ export function saveBills(bills: Bill[]): void {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bills)); } catch { /* quota */ }
 }
 
+/** Pure — caller is responsible for persisting the updated bill list. */
 export function addBill(data: Omit<Bill, 'id'>): Bill {
-    const bill: Bill = { ...data, id: crypto.randomUUID() };
-    const bills = loadBills();
-    bills.push(bill);
-    saveBills(bills);
-    return bill;
+    return { ...data, id: crypto.randomUUID() };
 }
 
-export function updateBill(id: string, patch: Partial<Bill>): Bill | null {
-    const bills = loadBills();
-    const idx = bills.findIndex(b => b.id === id);
-    if (idx < 0) return null;
-    bills[idx] = { ...bills[idx]!, ...patch, id };
-    saveBills(bills);
-    return bills[idx]!;
+/** Pure — caller is responsible for persisting the updated bill list. */
+export function updateBill(bills: Bill[], id: string, patch: Partial<Bill>): Bill[] {
+    return bills.map(b => b.id === id ? { ...b, ...patch, id } : b);
 }
 
-export function deleteBill(id: string): void {
-    saveBills(loadBills().filter(b => b.id !== id));
+/** Pure — caller is responsible for persisting the updated bill list. */
+export function deleteBill(bills: Bill[], id: string): Bill[] {
+    return bills.filter(b => b.id !== id);
 }
 
 /** Get next occurrence date for a bill */
@@ -113,14 +107,11 @@ export function upcomingBills(bills: Bill[], days = 30): BillOccurrence[] {
     return occurrences.sort((a, b) => a.dueDate.localeCompare(b.dueDate));
 }
 
-/** Mark a bill as paid */
-export function markPaid(billId: string, date?: string): void {
-    const bills = loadBills();
-    const bill = bills.find(b => b.id === billId);
-    if (bill) {
-        bill.lastPaid = date ?? new Date().toISOString().slice(0, 10);
-        saveBills(bills);
-    }
+/** Mark a bill as paid — pure, caller must persist. */
+export function markPaid(bills: Bill[], billId: string, date?: string): Bill[] {
+    return bills.map(b => b.id === billId
+        ? { ...b, lastPaid: date ?? new Date().toISOString().slice(0, 10) }
+        : b);
 }
 
 /** Total monthly bill obligations */

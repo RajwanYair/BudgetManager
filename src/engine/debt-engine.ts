@@ -37,21 +37,14 @@ export function saveDebts(debts: Debt[]): void {
 }
 
 export function createDebt(data: Omit<Debt, 'id' | 'payments' | 'status'>): Debt {
-    const debt: Debt = { ...data, id: crypto.randomUUID(), payments: [], status: 'active' };
-    const debts = loadDebts();
-    debts.push(debt);
-    saveDebts(debts);
-    return debt;
+    return { ...data, id: crypto.randomUUID(), payments: [], status: 'active' };
 }
 
-export function addPayment(debtId: string, amount: number, note = ''): Debt | null {
-    const debts = loadDebts();
-    const debt = debts.find(d => d.id === debtId);
-    if (!debt) return null;
-    debt.payments.push({ id: crypto.randomUUID(), amount, date: new Date().toISOString().slice(0, 10), note });
-    if (paidAmount(debt) >= debt.amount) debt.status = 'settled';
-    saveDebts(debts);
-    return debt;
+/** Pure — caller is responsible for persisting the updated debt list. */
+export function addPayment(debt: Debt, amount: number, note = ''): Debt {
+    const payment: DebtPayment = { id: crypto.randomUUID(), amount, date: new Date().toISOString().slice(0, 10), note };
+    const updated: Debt = { ...debt, payments: [...debt.payments, payment] };
+    return paidAmount(updated) >= updated.amount ? { ...updated, status: 'settled' } : updated;
 }
 
 export function paidAmount(debt: Debt): number {
@@ -62,15 +55,14 @@ export function remainingAmount(debt: Debt): number {
     return Math.max(0, debt.amount - paidAmount(debt));
 }
 
-export function settleDebt(debtId: string): void {
-    const debts = loadDebts();
-    const debt = debts.find(d => d.id === debtId);
-    if (debt) { debt.status = 'settled'; saveDebts(debts); }
+/** Pure — caller is responsible for persisting the updated debt list. */
+export function settleDebt(debt: Debt): Debt {
+    return { ...debt, status: 'settled' };
 }
 
-export function deleteDebt(debtId: string): void {
-    const debts = loadDebts().filter(d => d.id !== debtId);
-    saveDebts(debts);
+/** Pure — caller is responsible for persisting the updated debt list. */
+export function deleteDebt(debts: Debt[], debtId: string): Debt[] {
+    return debts.filter(d => d.id !== debtId);
 }
 
 export function totalOwed(debts: Debt[]): number {

@@ -1,35 +1,24 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import {
-    addBill, loadBills, deleteBill, nextOccurrence, upcomingBills, monthlyBillTotal, markPaid,
+    addBill, deleteBill, nextOccurrence, upcomingBills, monthlyBillTotal, markPaid,
 } from '../../../src/engine/bill-engine.js';
 import type { Bill } from '../../../src/engine/bill-engine.js';
 
 describe('bill-engine', () => {
     beforeEach(() => {
         vi.stubGlobal('crypto', { randomUUID: () => 'bill-' + Math.random().toString(36).slice(2) });
-        vi.stubGlobal('localStorage', (() => {
-            const m = new Map<string, string>();
-            return {
-                getItem: (k: string) => m.get(k) ?? null,
-                setItem: (k: string, v: string) => m.set(k, v),
-                removeItem: (k: string) => m.delete(k),
-                clear: () => m.clear(),
-                get length() { return m.size; },
-                key: () => null,
-            };
-        })());
     });
 
-    it('addBill creates and stores', () => {
+    it('addBill creates bill object', () => {
         const bill = addBill({ name: 'Rent', amount: 3000, currency: 'ILS', category: 'rent', dueDay: 1, frequency: 'monthly', autoPay: false, reminder: true, reminderDays: 3, notes: '' });
         expect(bill.name).toBe('Rent');
-        expect(loadBills()).toHaveLength(1);
+        expect(bill.id).toBeTruthy();
     });
 
-    it('deleteBill removes', () => {
+    it('deleteBill removes from array', () => {
         const bill = addBill({ name: 'Test', amount: 100, currency: 'ILS', category: 'other', dueDay: 15, frequency: 'monthly', autoPay: false, reminder: false, reminderDays: 0, notes: '' });
-        deleteBill(bill.id);
-        expect(loadBills()).toHaveLength(0);
+        const result = deleteBill([bill], bill.id);
+        expect(result).toHaveLength(0);
     });
 
     it('nextOccurrence monthly - future day this month', () => {
@@ -60,16 +49,14 @@ describe('bill-engine', () => {
 
     it('markPaid updates lastPaid', () => {
         const bill = addBill({ name: 'Test', amount: 100, currency: 'ILS', category: 'x', dueDay: 1, frequency: 'monthly', autoPay: false, reminder: false, reminderDays: 0, notes: '' });
-        markPaid(bill.id, '2026-04-19');
-        const loaded = loadBills();
-        expect(loaded[0].lastPaid).toBe('2026-04-19');
+        const bills = markPaid([bill], bill.id, '2026-04-19');
+        expect(bills[0]!.lastPaid).toBe('2026-04-19');
     });
 
     it('upcomingBills generates occurrences', () => {
         vi.setSystemTime(new Date('2026-04-19'));
-        addBill({ name: 'Rent', amount: 3000, currency: 'ILS', category: 'rent', dueDay: 1, frequency: 'monthly', autoPay: false, reminder: true, reminderDays: 3, notes: '' });
-        const bills = loadBills();
-        const upcoming = upcomingBills(bills, 30);
+        const bill = addBill({ name: 'Rent', amount: 3000, currency: 'ILS', category: 'rent', dueDay: 1, frequency: 'monthly', autoPay: false, reminder: true, reminderDays: 3, notes: '' });
+        const upcoming = upcomingBills([bill], 30);
         expect(upcoming.length).toBeGreaterThanOrEqual(1);
         vi.useRealTimers();
     });

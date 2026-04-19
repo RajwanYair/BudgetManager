@@ -33,21 +33,15 @@ export function addCategory(cats: CustomCategory[], cat: Omit<CustomCategory, 'i
         createdAt: Date.now(),
         sortOrder: cats.length,
     };
-    const updated = [...cats, newCat];
-    saveCustomCategories(updated);
-    return updated;
+    return [...cats, newCat];
 }
 
 export function removeCategory(cats: CustomCategory[], id: string): CustomCategory[] {
-    const updated = cats.filter(c => c.id !== id);
-    saveCustomCategories(updated);
-    return updated;
+    return cats.filter(c => c.id !== id);
 }
 
 export function updateCategory(cats: CustomCategory[], id: string, patch: Partial<CustomCategory>): CustomCategory[] {
-    const updated = cats.map(c => c.id === id ? { ...c, ...patch, id } : c);
-    saveCustomCategories(updated);
-    return updated;
+    return cats.map(c => c.id === id ? { ...c, ...patch, id } : c);
 }
 
 export function reorderCategories(cats: CustomCategory[], ids: string[]): CustomCategory[] {
@@ -62,7 +56,6 @@ export function reorderCategories(cats: CustomCategory[], ids: string[]): Custom
             reordered.push({ ...cat, sortOrder: reordered.length });
         }
     }
-    saveCustomCategories(reordered);
     return reordered;
 }
 

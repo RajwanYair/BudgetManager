@@ -21,7 +21,7 @@ export function generateInviteCode(): string {
 /** Create a new family group */
 export function createFamily(name: string, ownerName: string): FamilyGroup {
     const ownerId = crypto.randomUUID();
-    const group: FamilyGroup = {
+    return {
         id: crypto.randomUUID(),
         name,
         createdAt: Date.now(),
@@ -36,8 +36,6 @@ export function createFamily(name: string, ownerName: string): FamilyGroup {
         inviteCode: generateInviteCode(),
         sharedCategories: [],
     };
-    _save(group);
-    return group;
 }
 
 /** Add a member to the family */
@@ -55,45 +53,35 @@ export function addMember(
         spendingLimit: 0,
         color,
     };
-    const updated = { ...group, members: [...group.members, member] };
-    _save(updated);
-    return updated;
+    return { ...group, members: [...group.members, member] };
 }
 
 /** Remove a member by ID */
 export function removeMember(group: FamilyGroup, memberId: string): FamilyGroup {
     const member = group.members.find(m => m.id === memberId);
     if (member?.role === 'owner') throw new Error('Cannot remove owner');
-    const updated = { ...group, members: group.members.filter(m => m.id !== memberId) };
-    _save(updated);
-    return updated;
+    return { ...group, members: group.members.filter(m => m.id !== memberId) };
 }
 
 /** Update a member's role */
 export function setMemberRole(group: FamilyGroup, memberId: string, role: FamilyRole): FamilyGroup {
-    const updated = {
+    return {
         ...group,
         members: group.members.map(m => m.id === memberId ? { ...m, role } : m),
     };
-    _save(updated);
-    return updated;
 }
 
 /** Set spending limit for a member */
 export function setSpendingLimit(group: FamilyGroup, memberId: string, limit: number): FamilyGroup {
-    const updated = {
+    return {
         ...group,
         members: group.members.map(m => m.id === memberId ? { ...m, spendingLimit: limit } : m),
     };
-    _save(updated);
-    return updated;
 }
 
 /** Regenerate invite code */
 export function regenerateInviteCode(group: FamilyGroup): FamilyGroup {
-    const updated = { ...group, inviteCode: generateInviteCode() };
-    _save(updated);
-    return updated;
+    return { ...group, inviteCode: generateInviteCode() };
 }
 
 /** Check if a member can perform an action */
@@ -147,6 +135,11 @@ export function familySpendingSummary(
     });
 }
 
+/** Save family group to storage. Call after any mutation. */
+export function saveFamily(group: FamilyGroup): void {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(group)); } catch { /* quota */ }
+}
+
 /** Load family group from storage */
 export function loadFamily(): FamilyGroup | null {
     try {
@@ -158,9 +151,4 @@ export function loadFamily(): FamilyGroup | null {
 /** Delete family group */
 export function deleteFamily(): void {
     localStorage.removeItem(STORAGE_KEY);
-}
-
-/* ── Internal ── */
-function _save(group: FamilyGroup): void {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(group)); } catch { /* quota */ }
 }

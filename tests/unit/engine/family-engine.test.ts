@@ -12,6 +12,7 @@ import {
     familySpendingSummary,
     generateInviteCode,
     loadFamily,
+    saveFamily,
     deleteFamily,
 } from '../../../src/engine/family-engine.js';
 import type { FamilyGroup } from '../../../src/types/family.js';
@@ -149,13 +150,15 @@ describe('family-engine', () => {
 
     it('loadFamily returns saved group', () => {
         const group = createFamily('Family', 'Alice');
+        saveFamily(group);
         const loaded = loadFamily();
         expect(loaded).toBeTruthy();
         expect(loaded!.name).toBe('Family');
     });
 
     it('deleteFamily clears storage', () => {
-        createFamily('Family', 'Alice');
+        const group = createFamily('Family', 'Alice');
+        saveFamily(group);
         deleteFamily();
         expect(loadFamily()).toBeNull();
     });

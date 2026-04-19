@@ -67,6 +67,7 @@ describe('category-engine', () => {
 
     it('saveCustomCategories + loadCustomCategories roundtrip', () => {
         const cats = addCategory([], { name: 'Test', nameHe: 'ט', emoji: '🧪', type: 'expense', color: '#000' });
+        saveCustomCategories(cats);
         const loaded = loadCustomCategories();
         expect(loaded).toHaveLength(1);
         expect(loaded[0].name).toBe('Test');
