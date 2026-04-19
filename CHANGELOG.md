@@ -2,6 +2,74 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.0] — 2025-07-12
+
+### Added — S10: Polish + Launch
+
+- Haptic feedback utility (Vibration API) with patterns: light/medium/heavy/success/warning/error
+- Sound effects via Web Audio API: achievement unlock, level up, goal complete, click, error
+- Empty state components for all 7 sections with emoji illustrations and CTAs
+- Skeleton loading screens for dashboard and generic sections
+- Social sharing: goal progress, achievement unlock, level up (Web Share API + clipboard fallback)
+- New i18n keys: empty states, sharing, error/offline notices, loading
+- Full CHANGELOG covering all 11 sprints (S0–S10)
+
+## [0.9.1] — 2025-07-12
+
+### Added — S9: Security + PWA + Performance
+
+- Input sanitization enhancements: backtick/forward-slash escaping, sanitizeInput, sanitizeNumber, isValidDate, sanitizeTags
+- Content-Security-Policy meta tag (strict CSP allowing only Google Apps Script for sync)
+- PWA install prompt handler (beforeinstallprompt capture + user-facing install button)
+- Accessibility utilities: focus trap for modals, live region announcements, arrow key navigation, a11y audit
+- GitHub Actions CI workflow: test → build → bundle size check → deploy to GitHub Pages
+- Lighthouse CI configuration (performance/a11y/best-practices ≥ 90)
+- Vite manual chunks: onboarding, analytics, gamification, split, recurring, sync
+- 18 new sanitization tests
+
+## [0.9.0] — 2025-07-12
+
+### Added — S8: Split Expenses + Recurring
+
+- Split expense engine: equal/custom division, mark paid/unpaid, settlement tracking, validation
+- Split section UI: create split modal, participant settlement, share via Web Share API
+- Friend list management with local storage
+- Recurring transaction engine: auto-scheduling, next-date calculation, processAllDue batch
+- Subscription tracker: monthly cost aggregation across frequencies, upcoming renewals within 7 days
+- Recurring section UI: add/pause/resume/delete, monthly total card, upcoming renewals list
+- Types: SplitExpense, SplitParticipant, Friend, RecurringTransaction
+- HTML templates: split.html, recurring.html
+- New i18n keys: 22 keys for split/recurring features
+- 23 new tests (10 split-engine + 13 recurring-engine)
+
+## [0.8.0] — 2025-07-12
+
+### Added — S7: Google Sheets Backend
+
+- Google Sheets sync service: fetchTab, queueWrite (debounced 2s), flushQueue with batch POST
+- Exponential backoff retry (3 attempts) for network requests
+- Offline queue persistence via IndexedDB (BudgetManagerSync store)
+- Online/offline event listeners with automatic flush on reconnect
+- Auth service: anonymous local-only mode, Google OAuth token management, token refresh check
+- Sync status indicator component: colored dot (green/yellow/red) + pending write count
+- Google Apps Script (Code.gs): doGet/doPost, readTab, writeRow, deleteRow, processBatch
+- Types: SheetTransaction/Budget/Goal/Config/Gamification, SyncState, QueuedWrite, SheetsConfig
+- 9 new sync/auth tests
+
+## [0.7.0] — 2025-07-12
+
+### Added — S6: i18n + Onboarding
+
+- 40+ new i18n keys: settings, onboarding, split, recurring, sync sections
+- 3-step onboarding wizard: name → income → categories (max 3), auto-budget via 50/30/20
+- Achievement initialization from catalog on onboarding complete
+- Skip option with minimal initialization
+- Settings section: theme switcher (light/dark/AMOLED/auto), language toggle (he/en), currency selector (ILS/USD/EUR), CSV/JSON export, clear data with confirmation, stats overview
+- i18n parity check script (scripts/check-i18n-parity.mjs)
+- Main bootstrap: onboarding redirect for first-run users, close-modal action
+- HTML templates: onboarding.html, settings.html
+- 5 new tests (2 onboarding + 3 i18n parity)
+
 ## [0.6.0] — 2025-07-12
 
 ### Added — S5: Gamification System

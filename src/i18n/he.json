@@ -147,5 +147,22 @@
     "daily": "יומי",
     "biweekly": "דו-שבועי",
     "next": "הבא",
-    "recurring_added": "תשלום חוזר נוסף"
+    "recurring_added": "תשלום חוזר נוסף",
+    "empty_transactions_desc": "הוסף את התנועה הראשונה שלך כדי להתחיל לעקוב",
+    "empty_budgets": "אין תקציבים",
+    "empty_budgets_desc": "צור תקציב לכל קטגוריה כדי לשלוט בהוצאות",
+    "empty_goals": "אין יעדים",
+    "empty_goals_desc": "הגדר יעד חיסכון ראשון כדי להתחיל לחסוך",
+    "empty_achievements": "אין הישגים עדיין",
+    "empty_achievements_desc": "המשך להשתמש באפליקציה כדי לפתוח הישגים",
+    "empty_splits": "אין חלוקות",
+    "empty_splits_desc": "צור חלוקה ראשונה כדי לפצל הוצאות עם חברים",
+    "empty_recurring": "אין תשלומים חוזרים",
+    "empty_recurring_desc": "הוסף תשלום חוזר כדי לעקוב אחרי מנויים",
+    "empty_analytics": "אין מספיק נתונים",
+    "empty_analytics_desc": "הוסף תנועות כדי לראות ניתוח",
+    "shared_via_budget_manager": "שותף דרך מנהל תקציב ✨",
+    "error_generic": "משהו השתבש. נסה שוב.",
+    "offline_notice": "אתה במצב לא מקוון. השינויים יישמרו מקומית.",
+    "loading": "טוען..."
 }

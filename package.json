@@ -1,6 +1,6 @@
 {
     "name": "budget-manager",
-    "version": "0.6.0",
+    "version": "1.0.0",
     "description": "Best-in-class budget manager for newbies, students & teenagers — Hebrew RTL, gamified, offline-first",
     "type": "module",
     "private": true,

@@ -147,5 +147,22 @@
     "daily": "Daily",
     "biweekly": "Bi-weekly",
     "next": "Next",
-    "recurring_added": "Recurring payment added"
+    "recurring_added": "Recurring payment added",
+    "empty_transactions_desc": "Add your first transaction to start tracking",
+    "empty_budgets": "No budgets yet",
+    "empty_budgets_desc": "Create a budget per category to control spending",
+    "empty_goals": "No goals yet",
+    "empty_goals_desc": "Set your first savings goal to start saving",
+    "empty_achievements": "No achievements yet",
+    "empty_achievements_desc": "Keep using the app to unlock achievements",
+    "empty_splits": "No splits yet",
+    "empty_splits_desc": "Create a split to share expenses with friends",
+    "empty_recurring": "No recurring payments",
+    "empty_recurring_desc": "Add a recurring payment to track subscriptions",
+    "empty_analytics": "Not enough data",
+    "empty_analytics_desc": "Add transactions to see analytics",
+    "shared_via_budget_manager": "Shared via Budget Manager ✨",
+    "error_generic": "Something went wrong. Please try again.",
+    "offline_notice": "You are offline. Changes will be saved locally.",
+    "loading": "Loading..."
 }
