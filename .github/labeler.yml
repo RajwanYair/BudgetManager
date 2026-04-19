@@ -1,0 +1,52 @@
+# Label configuration for the PR Labeler workflow.
+# Maps changed file paths to GitHub labels.
+
+"area: engine":
+  - changed-files:
+    - any-glob-to-any-file: "src/engine/**"
+
+"area: sections":
+  - changed-files:
+    - any-glob-to-any-file: "src/sections/**"
+
+"area: services":
+  - changed-files:
+    - any-glob-to-any-file: "src/services/**"
+
+"area: core":
+  - changed-files:
+    - any-glob-to-any-file: "src/core/**"
+
+"area: styles":
+  - changed-files:
+    - any-glob-to-any-file: "src/styles/**"
+
+"area: i18n":
+  - changed-files:
+    - any-glob-to-any-file: "src/i18n/**"
+    - any-glob-to-any-file: "scripts/check-i18n-parity.mjs"
+
+"area: tests":
+  - changed-files:
+    - any-glob-to-any-file: "tests/**"
+
+"area: ci":
+  - changed-files:
+    - any-glob-to-any-file: ".github/workflows/**"
+    - any-glob-to-any-file: ".github/dependabot.yml"
+
+"area: config":
+  - changed-files:
+    - any-glob-to-any-file: "*.json"
+    - any-glob-to-any-file: "*.ts"
+    - any-glob-to-any-file: "*.mjs"
+    - any-glob-to-any-file: "tsconfig*.json"
+    - any-glob-to-any-file: "vite.config.ts"
+    - any-glob-to-any-file: "vitest.config.ts"
+    - any-glob-to-any-file: "eslint.config.mjs"
+
+"area: docs":
+  - changed-files:
+    - any-glob-to-any-file: "*.md"
+    - any-glob-to-any-file: ".github/**/*.md"
+    - any-glob-to-any-file: "docs/**"
