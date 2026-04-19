@@ -27,10 +27,10 @@ export function calcNextDate(fromDate: string, frequency: RecurringFrequency): s
     return d.toISOString().slice(0, 10);
 }
 
-/** Check which recurring transactions are due (nextDate <= today) */
+/** Check which recurring transactions are due (nextDate <= today) and not already triggered for that date */
 export function getDueRecurrings(recurrings: RecurringTransaction[], today?: string): RecurringTransaction[] {
     const t = today ?? new Date().toISOString().slice(0, 10);
-    return recurrings.filter((r) => r.active && r.nextDate <= t);
+    return recurrings.filter((r) => r.active && r.nextDate <= t && r.lastTriggered !== r.nextDate);
 }
 
 /** Generate a Transaction from a recurring template */

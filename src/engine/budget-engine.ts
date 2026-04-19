@@ -1,4 +1,5 @@
 import type { Budget, Transaction } from '../types/budget.js';
+import type { CurrencyCode } from '../types/currency.js';
 import { startOfWeek, startOfMonth } from '../utils/date.js';
 
 export interface BudgetStatus {
@@ -10,9 +11,16 @@ export interface BudgetStatus {
     isWarning: boolean; // > 80%
 }
 
-/** Calculate spending for a single budget category in the current period */
-export function calcBudgetStatus(budget: Budget, transactions: Transaction[]): BudgetStatus {
+/** Calculate spending for a single budget category in the current period.
+ *  Pass `convertToBase` to normalize amounts from different currencies before summing.
+ */
+export function calcBudgetStatus(
+    budget: Budget,
+    transactions: Transaction[],
+    convertToBase?: (amount: number, currency: CurrencyCode) => number,
+): BudgetStatus {
     const periodStart = budget.period === 'weekly' ? startOfWeek() : startOfMonth();
+    const convert = convertToBase ?? ((amount: number) => amount);
 
     const spent = transactions
         .filter(tx =>
@@ -20,7 +28,7 @@ export function calcBudgetStatus(budget: Budget, transactions: Transaction[]): B
             tx.category === budget.category &&
             tx.date >= periodStart,
         )
-        .reduce((sum, tx) => sum + tx.amount, 0);
+        .reduce((sum, tx) => sum + convert(tx.amount, tx.currency as CurrencyCode), 0);
 
     const remaining = Math.max(0, budget.limit - spent);
     const percentage = budget.limit > 0 ? Math.round((spent / budget.limit) * 100) : 0;
@@ -36,8 +44,12 @@ export function calcBudgetStatus(budget: Budget, transactions: Transaction[]): B
 }
 
 /** Calculate all budget statuses */
-export function calcAllBudgets(budgets: Budget[], transactions: Transaction[]): BudgetStatus[] {
-    return budgets.map(b => calcBudgetStatus(b, transactions));
+export function calcAllBudgets(
+    budgets: Budget[],
+    transactions: Transaction[],
+    convertToBase?: (amount: number, currency: CurrencyCode) => number,
+): BudgetStatus[] {
+    return budgets.map(b => calcBudgetStatus(b, transactions, convertToBase));
 }
 
 /** Total budget limit across all categories */
