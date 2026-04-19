@@ -1,6 +1,56 @@
+# Dependencies
 node_modules/
+
+# Build output
 dist/
-*.local
 .vite/
+
+# Coverage
 coverage/
+.nyc_output/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local env / secrets
+*.local
+.env
+.env.*
+!.env.example
+
+# Caches
 .cache/
+.eslintcache
+.stylelintcache
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor (allow team-shared .vscode/ files)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/mcp.json
+
+# TypeScript
+*.tsbuildinfo
+
+# Test artifacts
+test-results/
+playwright-report/
+
+# Lighthouse CI
+.lighthouseci/
+
+# Release archives
+*.zip
+*.tar.gz
+
+# Temp files
+tmp/
+temp/

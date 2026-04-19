@@ -1,31 +1,71 @@
 {
-    "name": "מנהל תקציב",
-    "short_name": "תקציב",
-    "description": "מנהל תקציב חכם לסטודנטים ובני נוער",
-    "start_url": "/BudgetManager/",
-    "scope": "/BudgetManager/",
-    "display": "standalone",
-    "orientation": "portrait-primary",
-    "theme_color": "#6c5ce7",
-    "background_color": "#0a0a1a",
-    "dir": "rtl",
-    "lang": "he",
-    "icons": [
-        {
-            "src": "icons/icon-192.png",
-            "sizes": "192x192",
-            "type": "image/png"
-        },
-        {
-            "src": "icons/icon-512.png",
-            "sizes": "512x512",
-            "type": "image/png"
-        },
-        {
-            "src": "icons/icon-512-maskable.png",
-            "sizes": "512x512",
-            "type": "image/png",
-            "purpose": "maskable"
-        }
-    ]
+  "name": "מנהל תקציב",
+  "short_name": "תקציב",
+  "description": "מנהל תקציב חכם לסטודנטים ובני נוער",
+  "start_url": "/BudgetManager/",
+  "scope": "/BudgetManager/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "theme_color": "#6c5ce7",
+  "background_color": "#0a0a1a",
+  "dir": "rtl",
+  "lang": "he",
+  "id": "/BudgetManager/",
+  "handle_links": "preferred",
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/dashboard.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Dashboard — balance overview and quick stats"
+    },
+    {
+      "src": "screenshots/transactions.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Transactions — add and filter expenses"
+    }
+  ],
+  "categories": ["finance", "productivity"],
+  "shortcuts": [
+    {
+      "name": "הוסף הוצאה",
+      "short_name": "הוצאה",
+      "description": "הוסף הוצאה חדשה במהירות",
+      "url": "/BudgetManager/?action=add-expense",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "יעדים",
+      "short_name": "יעדים",
+      "description": "צפה ביעדי החיסכון",
+      "url": "/BudgetManager/?section=goals",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
 }
+

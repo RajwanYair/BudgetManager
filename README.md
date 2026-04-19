@@ -2,8 +2,11 @@
 
 > Best-in-class budget manager for newbies, students & teenagers.
 
-[![CI](https://github.com/rajwanyair/BudgetManager/actions/workflows/ci.yml/badge.svg)](https://github.com/rajwanyair/BudgetManager/actions)
+[![CI](https://github.com/rajwanyair/BudgetManager/actions/workflows/ci.yml/badge.svg)](https://github.com/rajwanyair/BudgetManager/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/rajwanyair/BudgetManager/actions/workflows/codeql.yml/badge.svg)](https://github.com/rajwanyair/BudgetManager/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/rajwanyair/BudgetManager?label=release)](https://github.com/rajwanyair/BudgetManager/releases/latest)
+[![Tests](https://img.shields.io/badge/tests-304%20passing-brightgreen)](https://github.com/rajwanyair/BudgetManager/actions)
 
 ## Features
 

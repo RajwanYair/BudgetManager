@@ -436,10 +436,10 @@ CREATE TABLE sync_log    (id INTEGER PK AUTOINCREMENT, user_id TEXT, table_name 
 
 | Version | Theme | Priority | Status |
 | --- | --- | --- | --- |
-| **v1.6** | Codebase health — fix anti-patterns, deduplicate, test consolidation | 🔴 Critical | Not started |
-| **v1.7** | .github DX suite — instructions, agents, workflows, MCP servers | 🟡 High | Not started |
-| **v1.8** | Shared MyScripts tooling — `tooling/` configs, workspace bootstrap | 🟡 High | Not started |
-| **v1.9** | VS Code/GitHub standards — `.vscode/`, SVG diagrams, config fixes | 🟡 High | Not started |
+| **v1.6** | Codebase health — fix anti-patterns, deduplicate, test consolidation | 🔴 Critical | ✅ Done |
+| **v1.7** | .github DX suite — instructions, agents, workflows, MCP servers | 🟡 High | ✅ Done |
+| **v1.8** | Shared MyScripts tooling — `tooling/` configs, workspace bootstrap | 🟡 High | ✅ Done |
+| **v1.9** | VS Code/GitHub standards — `.vscode/`, SVG diagrams, config fixes | 🟡 High | ✅ Done |
 | **v2.0** | Core rewrite — signals store, router, events, i18n, SW, engine purity | 🔴 Critical | Not started |
 | **v2.1** | Cloudflare backend + real auth — Workers + D1, Google OAuth, sync | 🔴 Critical | Not started |
 | **v2.2** | Performance + UX — virtual lists, targeted DOM, pagination, undo | 🟡 High | Not started |
