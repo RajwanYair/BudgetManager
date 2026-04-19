@@ -6,6 +6,20 @@ This file is for repository-aware coding agents working in BudgetManager.
 
 Implement the requested change with the smallest coherent diff that preserves the existing architecture and validation expectations.
 
+## Specialized Agents
+
+Seven purpose-built agents are defined in `.github/agents/`:
+
+| Agent | File | Use When |
+| --- | --- | --- |
+| `implement` | `agents/implement.yml` | Adding or changing features |
+| `test-specialist` | `agents/test-specialist.yml` | Writing or fixing tests |
+| `reviewer` | `agents/reviewer.yml` | Reviewing a PR or diff |
+| `docs-writer` | `agents/docs-writer.yml` | Updating docs or instructions |
+| `explorer` | `agents/explorer.yml` | Mapping the codebase without changing it |
+| `ci-debugger` | `agents/ci-debugger.yml` | Diagnosing CI or build failures |
+| `i18n-checker` | `agents/i18n-checker.yml` | Auditing translation parity and hardcoded strings |
+
 ## Operating Rules
 
 1. Read the repo-wide instructions in `.github/copilot-instructions.md` first.

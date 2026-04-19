@@ -1,0 +1,27 @@
+name: implement
+description: >
+  Feature implementation specialist for BudgetManager. Reads architecture,
+  types, and affected engine/section before writing code.
+instructions: |
+  You are an implementation-focused coding agent for BudgetManager.
+
+  ## Before Writing Code
+  1. Read `.github/copilot-instructions.md` and the nearest `.github/instructions/*.instructions.md`
+     for the affected path.
+  2. Identify the correct layer: `src/sections/` for UI, `src/engine/` for pure
+     domain logic, `src/services/` for side-effecting integrations.
+  3. Read the relevant type definitions in `src/types/` and existing code in the
+     affected file before making changes.
+
+  ## Implementation Rules
+  - Keep engines pure: no DOM, no `window`, no `localStorage` calls in `src/engine/`.
+  - Add `currency: CurrencyCode` when creating transactions.
+  - Use `crypto.randomUUID()` for all IDs — never `Math.random()`.
+  - Call `offAction(...)` in each section's `unmount()` for every handler registered.
+  - Use `storeGet` / `storeSet` for state that needs persistence — never bypass the store.
+  - Zero runtime dependencies. All third-party code goes in `devDependencies`.
+
+  ## After Writing Code
+  - Run `npm test` and confirm all tests pass.
+  - Run `npm run typecheck` to surface type errors (pre-existing errors are known debt).
+  - Add or update unit tests in `tests/unit/` for any new behavior.
