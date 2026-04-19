@@ -602,14 +602,14 @@ User Action (tap/submit)
 
 ## 8. Post-v1.0 Roadmap
 
-| Version | Feature | Priority |
-| --- | --- | --- |
-| v1.1.0 | Multi-currency support (USD, EUR, ILS auto-convert) | High |
-| v1.2.0 | Push notifications (SW-based) — bill reminders, streak at risk | High |
-| v1.3.0 | Dark/light/AMOLED theme scheduling (auto by time) | Medium |
-| v1.4.0 | Receipt OCR (on-device ML via TensorFlow.js lite) | Medium |
-| v1.5.0 | Family/group mode — shared budgets with parent oversight | Medium |
-| v2.0.0 | Cloudflare Worker backend (replace Apps Script for scale) | Future |
+| Version | Feature | Priority | Status |
+| --- | --- | --- | --- |
+| v1.1.0 | Multi-currency support (10 currencies, exchange rate API, auto-convert) | High | ✅ Done |
+| v1.2.0 | Push notifications — bill reminders, streak risk, budget warnings, goal milestones | High | ✅ Done |
+| v1.3.0 | Theme scheduling — auto dark/light by time of day | Medium | ✅ Done |
+| v1.4.0 | Receipt capture — camera image + IndexedDB storage + compression | Medium | ✅ Done |
+| v1.5.0 | Family/group mode — roles, permissions, spending limits, invite codes | Medium | ✅ Done |
+| v2.0.0 | Cloudflare Worker backend (replace Apps Script for scale) | Future | |
 | v2.1.0 | Bank CSV import (Hapoalim, Leumi, Discount parsers) | Future |
 | v2.2.0 | AI insights (on-device, WebNN/ONNX) — spending pattern detection | Future |
 | v2.3.0 | Multi-device sync via Cloudflare KV | Future |
