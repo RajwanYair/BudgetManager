@@ -49,7 +49,8 @@ export function mount(): void {
     });
 
     onAction('set-currency', (target) => {
-        const currency = target.dataset['currency'] ?? 'ILS';
+        const currency = target.dataset['currency'];
+        if (currency !== 'ILS' && currency !== 'USD' && currency !== 'EUR') return;
         const config = storeGet('config');
         storeSet('config', { ...config, currency });
         renderSettings();

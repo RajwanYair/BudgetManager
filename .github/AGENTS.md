@@ -10,15 +10,15 @@ Implement the requested change with the smallest coherent diff that preserves th
 
 Seven purpose-built agents are defined in `.github/agents/`:
 
-| Agent | File | Use When |
-| --- | --- | --- |
-| `implement` | `agents/implement.yml` | Adding or changing features |
-| `test-specialist` | `agents/test-specialist.yml` | Writing or fixing tests |
-| `reviewer` | `agents/reviewer.yml` | Reviewing a PR or diff |
-| `docs-writer` | `agents/docs-writer.yml` | Updating docs or instructions |
-| `explorer` | `agents/explorer.yml` | Mapping the codebase without changing it |
-| `ci-debugger` | `agents/ci-debugger.yml` | Diagnosing CI or build failures |
-| `i18n-checker` | `agents/i18n-checker.yml` | Auditing translation parity and hardcoded strings |
+| Agent             | File                                                                         | Use When                                          |
+| ----------------- | ---------------------------------------------------------------------------- | ------------------------------------------------- |
+| `implement`       | [`.github/agents/implement.agent.md`](agents/implement.agent.md)             | Adding or changing features                       |
+| `test-specialist` | [`.github/agents/test-specialist.agent.md`](agents/test-specialist.agent.md) | Writing or fixing tests                           |
+| `reviewer`        | [`.github/agents/reviewer.agent.md`](agents/reviewer.agent.md)               | Reviewing a PR or diff                            |
+| `docs-writer`     | [`.github/agents/docs-writer.agent.md`](agents/docs-writer.agent.md)         | Updating docs or instructions                     |
+| `explorer`        | [`.github/agents/explorer.agent.md`](agents/explorer.agent.md)               | Mapping the codebase without changing it          |
+| `ci-debugger`     | [`.github/agents/ci-debugger.agent.md`](agents/ci-debugger.agent.md)         | Diagnosing CI or build failures                   |
+| `i18n-checker`    | [`.github/agents/i18n-checker.agent.md`](agents/i18n-checker.agent.md)       | Auditing translation parity and hardcoded strings |
 
 ## Operating Rules
 
@@ -51,8 +51,9 @@ Seven purpose-built agents are defined in `.github/agents/`:
 
 ### MCP and Copilot Work
 
-- Prefer documenting MCP server usage in `.github/mcp-servers.md` unless the task explicitly asks for checked-in `.vscode/mcp.json`.
+- The repository intentionally checks in `.vscode/mcp.json`; keep it free of credentials and keep its rationale aligned with `.github/mcp-servers.md`.
 - For repo-specific Copilot guidance, use `.github/copilot-instructions.md` and `.github/instructions/*.instructions.md`.
+- GitHub MCP authentication must be verified through the signed-in VS Code account, not an unauthenticated HTTP probe.
 
 ## Stop Conditions
 

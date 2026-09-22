@@ -26,8 +26,8 @@
 git clone https://github.com/rajwanyair/BudgetManager.git
 cd BudgetManager
 
-# Install (from parent MyScripts workspace)
-cd .. && npm install && cd BudgetManager
+# Install the repository-local toolchain
+npm ci
 
 # Dev server
 npm run dev
@@ -41,15 +41,24 @@ npm run build
 
 ## Tech Stack
 
-| Tool | Purpose |
-| --- | --- |
-| Vite 8 | Build + dev server |
-| TypeScript 5.9 | Type-safe source |
-| Vitest 4 | Unit tests |
-| Playwright | E2E tests |
-| ESLint 10 | Linting (0 warnings) |
-| Google Sheets | Backend (via Apps Script) |
-| GitHub Pages | Hosting |
+| Tool              | Purpose                          |
+| ----------------- | -------------------------------- |
+| Vite 8            | Build + dev server               |
+| TypeScript 6.0.3+ | Type-safe source                 |
+| Vitest 4          | Unit tests                       |
+| ESLint 10         | JavaScript/TypeScript lint rules |
+| Google Sheets     | Backend (via Apps Script)        |
+| GitHub Pages      | Hosting                          |
+
+## VS Code and Copilot
+
+The repository includes shared MCP configuration in [.vscode/mcp.json](.vscode/mcp.json), repository instructions in [.github/copilot-instructions.md](.github/copilot-instructions.md), and current custom agents in [.github/agents/](.github/agents/). To install the recommended VS Code extensions and validate GitHub CLI, `uvx`, and MCP prerequisites, run the interactive Windows setup script:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\setup-vscode-copilot.ps1
+```
+
+The script never asks for or stores passwords, tokens, or recovery codes. Complete GitHub and Copilot sign-in in the browser and VS Code account menu when prompted.
 
 ## License
 

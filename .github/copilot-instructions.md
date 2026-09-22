@@ -22,14 +22,14 @@ BudgetManager is a vanilla TypeScript + Vite + CSS budgeting PWA with a strict s
 
 ## Local Tooling Model
 
-- In local development, shared JS/TS tooling is installed in the parent `MyScripts` workspace, not in this project directory.
-- Shared base configs live outside this repo under `../tooling/` for ESLint, Stylelint, TypeScript, Vitest, and HTMLHint.
-- Repo-local config files should contain only BudgetManager-specific overrides and entry-point wiring.
-- Do not duplicate shared tool rules locally unless the repo truly needs to diverge.
+- Development dependencies and the resolved dependency graph live in this repository's `package.json` and `package-lock.json`.
+- Run `npm ci` from the repository root before using the local scripts.
+- The former parent `MyScripts` workspace is optional legacy context and is not required for local development, CI, releases, or Copilot cloud agents.
+- Keep repository-local configuration files aligned with the commands declared in `package.json`.
 
 ## Commands
 
-- Local bootstrap: run `npm install` from the parent `MyScripts` directory, then work from `BudgetManager/`.
+- Local bootstrap: run `npm ci` from the `BudgetManager/` repository root.
 - Dev server: `npm run dev`
 - Tests: `npm test`
 - Coverage: `npm run test:coverage`
@@ -43,16 +43,17 @@ BudgetManager is a vanilla TypeScript + Vite + CSS budgeting PWA with a strict s
 
 ## Current Validation Reality
 
-- `npm test` currently passes.
-- `npm run typecheck` currently reports pre-existing TypeScript issues.
-- `npm run lint:js` currently reports pre-existing ESLint errors and warnings.
-- `npm run lint:css` currently reports pre-existing Stylelint errors.
-- `npm run lint:md` currently reports pre-existing Markdown table errors in `ROADMAP.md`.
+- `npm test` currently passes (304 tests).
+- `npm run typecheck` currently passes.
+- `npm run build` currently passes.
+- `npm run lint:js` loads correctly but currently exits on 49 existing non-null-assertion warnings because the script uses `--max-warnings 0`.
+- `npm run lint:css` currently reports 15 existing Stylelint errors.
+- `npm run lint:md` currently reports 10 existing Markdown issues across repository instructions, `ROADMAP.md`, and `SECURITY.md`.
 - Do not claim `npm run check` is green unless you have actually fixed those repo issues.
 
 ## Testing Guidance
 
-- Default test environment is Node through the shared Vitest base.
+- Default test environment is Node through the repository-local Vitest configuration.
 - Only tests that require browser APIs should opt into `happy-dom` with a per-file pragma.
 - Prefer targeted test runs for changed files before running the full suite.
 - Avoid leaking timers, intervals, listeners, or global stubs across tests.
@@ -66,7 +67,7 @@ BudgetManager is a vanilla TypeScript + Vite + CSS budgeting PWA with a strict s
 
 ## CI and GitHub Actions
 
-- GitHub Actions cannot rely on the parent `MyScripts` workspace. Any workflow must bootstrap the required toolchain inside the runner.
+- GitHub Actions must install the repository-local dependency graph with `npm ci`; they cannot rely on any parent workspace.
 - Use least-privilege `permissions`, workflow `concurrency`, `workflow_dispatch` where useful, explicit job names, and timeouts.
 - Use modern action versions and pin major versions intentionally.
 

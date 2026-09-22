@@ -2,9 +2,11 @@
 
 ## Setup
 
-1. Clone the repo into `MyScripts/BudgetManager/`
-2. Run `npm install` from the parent `MyScripts/` directory
-3. Run `npm run dev` from `BudgetManager/`
+1. Clone the repository and enter its directory.
+2. Use Node.js 22 or newer, then run `npm ci`.
+3. Run `npm run dev`.
+
+The repository contains its own development dependencies and `package-lock.json`; a parent workspace is not required.
 
 ## Code Style
 
@@ -28,5 +30,6 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/):
 ## Pull Requests
 
 1. Create a feature branch from `main`
-2. Ensure `npm run check` passes
-3. Submit PR with a clear description
+2. Run `npm run typecheck`, `npm test`, and `npm run build`
+3. Run the lint commands relevant to your change. `npm run check` is the combined command, but existing lint debt may still cause it to fail until that debt is addressed.
+4. Submit PR with a clear description.

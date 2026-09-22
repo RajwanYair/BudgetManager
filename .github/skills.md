@@ -6,13 +6,13 @@ Reusable playbooks for humans and coding agents working in BudgetManager.
 
 Five skill scripts are available for common validation tasks:
 
-| Skill | Script | What it does |
-| --- | --- | --- |
-| `pwa-audit` | `skills/pwa-audit.mjs` | Runs Lighthouse PWA audit via lighthouserc.json |
-| `bundle-size` | `skills/bundle-size.mjs` | Builds and reports gzip size of main JS chunk |
-| `i18n-parity` | `skills/i18n-parity.mjs` | Alias for `scripts/check-i18n-parity.mjs` with colored output |
-| `a11y-check` | `skills/a11y-check.mjs` | Runs axe-core accessibility scan against the dev server |
-| `security-scan` | `skills/security-scan.mjs` | Runs `npm audit` and reports high/critical vulnerabilities |
+| Skill           | Script                     | What it does                                                  |
+| --------------- | -------------------------- | ------------------------------------------------------------- |
+| `pwa-audit`     | `skills/pwa-audit.mjs`     | Runs Lighthouse PWA audit via lighthouserc.json               |
+| `bundle-size`   | `skills/bundle-size.mjs`   | Builds and reports gzip size of main JS chunk                 |
+| `i18n-parity`   | `skills/i18n-parity.mjs`   | Alias for `scripts/check-i18n-parity.mjs` with colored output |
+| `a11y-check`    | `skills/a11y-check.mjs`    | Runs axe-core accessibility scan against the dev server       |
+| `security-scan` | `skills/security-scan.mjs` | Runs `npm audit` and reports high/critical vulnerabilities    |
 
 Run any skill with: `node .github/skills/<name>.mjs`
 
@@ -36,8 +36,8 @@ Run any skill with: `node .github/skills/<name>.mjs`
 
 - Use GitHub Actions features that are current and broadly supported: `run-name`, `workflow_dispatch`, `concurrency`, explicit `permissions`, job `timeout-minutes`.
 - Use `ubuntu-24.04` as the runner label — not `ubuntu-latest`.
-- Assume GitHub runners do not have the local `MyScripts` parent workspace.
-- Bootstrap required tools inside the workflow.
+- Treat the repository as standalone; GitHub runners do not have any parent workspace.
+- Install the committed dependency graph with `npm ci`.
 
 ### Documentation Skill
 

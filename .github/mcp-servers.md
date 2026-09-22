@@ -50,8 +50,13 @@ Manual example from current GitHub Docs guidance:
 - `docs-research`: Fetch MCP tools for external documentation lookup.
 - `release-ops`: GitHub MCP tools focused on Actions, releases, and deployments.
 
-## Repo Policy
+## Checked-In Repository Configuration
 
-- Do not commit `.vscode/mcp.json` unless the team explicitly wants shared repo-level MCP server definitions.
-- Prefer documenting recommended MCP usage here unless the repository itself requires shared automation behavior.
-- If you add repo-level MCP config later, mirror the rationale in this file.
+The repository intentionally commits [.vscode/mcp.json](../.vscode/mcp.json) so every contributor receives the same server definitions:
+
+- `github` uses the GitHub-hosted MCP endpoint and the signed-in GitHub account from VS Code.
+- `fetch` uses `uvx mcp-server-fetch`, which installs and runs the current Fetch MCP package through `uv`.
+
+Do not put a GitHub token, password, or other credential in `.vscode/mcp.json`. An unauthenticated direct HTTP probe of the GitHub endpoint is expected to fail; verify the GitHub server from Agent mode after signing in to GitHub in VS Code.
+
+Run `npm ci` before using repository tooling. On Windows, the interactive setup helper at [scripts/setup-vscode-copilot.ps1](../scripts/setup-vscode-copilot.ps1) can install the recommended extensions, guide sign-in, and verify `uvx mcp-server-fetch` without receiving credentials.
