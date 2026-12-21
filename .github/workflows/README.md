@@ -36,9 +36,9 @@ The repository declares its development dependencies in [package.json](../../pac
 
 ## Release Automation
 
-- Pushing a semver tag such as `v1.11.0` runs the release workflow.
+- Pushing a semver tag such as `v1.12.0` runs the release workflow.
 - A developer can rerun a release from Actions by selecting **Release** and supplying the exact tag in **workflow_dispatch**.
-- The scheduled run resolves and rebuilds the latest semver tag every Monday at 07:00 UTC. It does not create a new tag or version.
+- The scheduled run resolves and rebuilds the latest semver tag every Monday at 07:00 UTC. It does not create a new tag or version. This is the only automatic schedule; developers can request another run explicitly with a tag push or `workflow_dispatch`.
 - The release gate runs tests, strict typechecking, i18n parity, and a production build before publishing.
 - GitHub Releases include both the `dist` ZIP and a SHA-256 checksum.
 

@@ -52,7 +52,7 @@ npm run build
 
 ## Releases
 
-Stable releases are created by pushing a semver tag such as `v1.11.0`. Developers can also open **Actions > Release** and run **workflow_dispatch** with an existing tag. A read-only scheduled run rechecks the latest semver tag every Monday at 07:00 UTC; it does not publish a new version automatically.
+Stable releases are created by pushing a semver tag such as `v1.12.0`. Developers can also open **Actions > Release** and run **workflow_dispatch** with an existing tag. A scheduled run rechecks the latest semver tag once every Monday at 07:00 UTC; it does not publish a new version.
 
 ## VS Code and Copilot
 

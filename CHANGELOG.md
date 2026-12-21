@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.12.0] — 2026-12-21
+
+### Changed — UI/UX and release polish
+
+- Improved the RTL-first shell, dashboard hierarchy, dark theme surfaces, navigation, and 44px touch targets.
+- Reduced emoji-heavy interface chrome and added clearer balance, budget, goal, and transaction states.
+- Removed obsolete GitHub Copilot VSIX recommendations and installer entries.
+- Verified the weekly and developer-dispatched release workflow paths.
+
 ## [1.11.0] — 2026-12-21
 
 ### Changed — Release reliability

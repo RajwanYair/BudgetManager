@@ -104,11 +104,12 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
-      - name: Create dist archive and checksum
+      - name: Create and verify dist archive and checksum
         run: |
           set -euo pipefail
           zip -r "budgetmanager-${RELEASE_TAG}.zip" dist/
           sha256sum "budgetmanager-${RELEASE_TAG}.zip" > "budgetmanager-${RELEASE_TAG}.zip.sha256"
+          sha256sum --check "budgetmanager-${RELEASE_TAG}.zip.sha256"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3

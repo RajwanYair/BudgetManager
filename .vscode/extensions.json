@@ -23,8 +23,6 @@
     "mhutchie.git-graph",
 
     // GitHub
-    "github.copilot",
-    "github.copilot-chat",
     "github.vscode-pull-request-github",
 
     // PWA / Web

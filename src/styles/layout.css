@@ -1,98 +1,189 @@
 @layer layout {
-    .app-header {
-        position: sticky;
-        top: 0;
-        z-index: var(--z-nav);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: var(--sp-3) var(--sp-4);
-        background: var(--bg-nav);
-        border-block-end: 1px solid var(--border-color);
-        backdrop-filter: blur(10px);
-    }
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-nav);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--bg-nav);
+    border-block-end: 1px solid var(--border-color);
+    backdrop-filter: blur(10px);
+  }
 
-    .header-right {
-        display: flex;
-        align-items: center;
-        gap: var(--sp-2);
-    }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+  }
 
-    .header-left {
-        display: flex;
-        align-items: center;
-        gap: var(--sp-3);
-    }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
 
-    .app-title {
-        font-size: var(--font-size-lg);
-        font-weight: 700;
-    }
+  .app-title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+  }
 
+  .app-main {
+    padding: var(--sp-4);
+    padding-block-end: calc(
+      var(--sp-12) + env(safe-area-inset-bottom, 0px) + 60px
+    );
+    max-width: 680px;
+    margin-inline: auto;
+    min-height: calc(100dvh - 60px - 64px);
+  }
+
+  /* Bottom navigation */
+  .bottom-nav {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: var(--z-nav);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: var(--sp-2) 0;
+    padding-block-end: calc(var(--sp-2) + env(safe-area-inset-bottom, 0px));
+    background: var(--bg-nav);
+    border-block-start: 1px solid var(--border-color);
+    backdrop-filter: blur(10px);
+  }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 64px;
+    min-height: 44px;
+    justify-content: center;
+    padding: var(--sp-1) var(--sp-2);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+    text-decoration: none;
+    font-size: var(--font-size-xs);
+  }
+
+  .nav-item.active {
+    color: var(--color-accent);
+  }
+
+  .nav-icon {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid currentcolor;
+    border-radius: 4px;
+  }
+
+  .nav-icon-home::before,
+  .nav-icon-budget::before,
+  .nav-icon-goals::before,
+  .nav-icon-achievements::before,
+  .nav-icon-transactions::before {
+    content: "";
+    position: absolute;
+  }
+
+  .nav-icon-home {
+    border-width: 0 1.5px 1.5px;
+    border-radius: 2px;
+  }
+
+  .nav-icon-home::before {
+    width: 13px;
+    height: 13px;
+    inset-block-start: -7px;
+    inset-inline-start: 2px;
+    border-block-start: 1.5px solid currentcolor;
+    border-inline-start: 1.5px solid currentcolor;
+    transform: rotate(45deg);
+  }
+
+  .nav-icon-transactions::before {
+    inset: 4px;
+    border-block-start: 1.5px solid currentcolor;
+    border-block-end: 1.5px solid currentcolor;
+  }
+
+  .nav-icon-budget {
+    border-inline-width: 4px;
+  }
+
+  .nav-icon-budget::before {
+    inset-inline: -3px;
+    inset-block-start: 7px;
+    border-block-start: 1.5px solid currentcolor;
+  }
+
+  .nav-icon-goals {
+    border-radius: 50%;
+  }
+
+  .nav-icon-goals::before {
+    width: 6px;
+    height: 6px;
+    inset: 5px;
+    border: 1.5px solid currentcolor;
+    border-radius: 50%;
+  }
+
+  .nav-icon-achievements {
+    width: 18px;
+    height: 16px;
+    border-radius: 50% 50% 4px 4px;
+  }
+
+  .nav-icon-achievements::before {
+    inline-size: 6px;
+    block-size: 5px;
+    inset-block-end: -5px;
+    inset-inline-start: 4px;
+    border-block-end: 1.5px solid currentcolor;
+  }
+
+  .nav-label {
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+  }
+
+  /* Responsive grid for wider screens */
+  @media (width >= 768px) {
     .app-main {
-        padding: var(--sp-4);
-        padding-block-end: calc(var(--sp-12) + env(safe-area-inset-bottom, 0px) + 60px);
-        max-width: 600px;
-        margin-inline: auto;
-        min-height: calc(100dvh - 60px - 64px);
+      max-width: 960px;
     }
 
-    /* Bottom navigation */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+      gap: var(--sp-4);
+      align-items: start;
+    }
+
+    .dashboard-secondary {
+      display: grid;
+      gap: var(--sp-3);
+    }
+  }
+
+  @media (width >= 1024px) {
+    .app-main {
+      max-width: 1120px;
+    }
+
     .bottom-nav {
-        position: fixed;
-        inset-inline: 0;
-        bottom: 0;
-        z-index: var(--z-nav);
-        display: flex;
-        justify-content: space-around;
-        align-items: center;
-        padding: var(--sp-2) 0;
-        padding-block-end: calc(var(--sp-2) + env(safe-area-inset-bottom, 0px));
-        background: var(--bg-nav);
-        border-block-start: 1px solid var(--border-color);
-        backdrop-filter: blur(10px);
+      position: static;
+      max-width: 1120px;
+      margin-inline: auto;
+      border-radius: var(--radius-md);
+      margin-block-start: var(--sp-2);
     }
-
-    .nav-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 2px;
-        padding: var(--sp-1) var(--sp-2);
-        border-radius: var(--radius-sm);
-        color: var(--text-secondary);
-        transition: color var(--transition-fast);
-        text-decoration: none;
-        font-size: var(--font-size-xs);
-    }
-
-    .nav-item.active {
-        color: var(--color-accent);
-    }
-
-    .nav-icon {
-        font-size: 1.4rem;
-    }
-
-    .nav-label {
-        font-size: var(--font-size-xs);
-        font-weight: 500;
-    }
-
-    /* Responsive grid for wider screens */
-    @media (width >= 768px) {
-        .app-main {
-            max-width: 720px;
-        }
-    }
-
-    @media (width >= 1024px) {
-        .bottom-nav {
-            position: static;
-            max-width: 720px;
-            margin-inline: auto;
-            border-radius: var(--radius-md);
-            margin-block-start: var(--sp-2);
-        }
-    }
+  }
 }

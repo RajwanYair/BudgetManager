@@ -209,8 +209,6 @@ elseif ($null -eq $code) {
 }
 else {
     $extensions = @(
-        'GitHub.copilot',
-        'GitHub.copilot-chat',
         'GitHub.vscode-pull-request-github'
     )
     foreach ($extension in $extensions) {
@@ -219,12 +217,6 @@ else {
         $extensionExitCode = $LASTEXITCODE
         if ($extensionOutput) {
             Write-Host $extensionOutput.Trim()
-        }
-        $builtInCopilotChat = $extensionOutput -match 'built-in extension' -and
-            $extensionOutput -match 'cannot be downgraded'
-        if ($builtInCopilotChat) {
-            Write-Host '  Copilot Chat is already provided by this VS Code build.' -ForegroundColor Green
-            continue
         }
         if ($extensionExitCode -ne 0) {
             Add-Failure "VS Code extension failed: $extension"
