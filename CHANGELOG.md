@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.11.0] — 2026-12-21
+
+### Changed — Release reliability
+
+- Added a weekly Monday 07:00 UTC release recheck for the latest semver tag.
+- Kept tag pushes and explicit developer `workflow_dispatch` releases as supported triggers.
+- Added i18n parity validation and SHA-256 checksums to the release gate.
+- Documented release scheduling and developer-triggered reruns in workflow documentation.
+
 ## [1.0.0] — 2025-07-12
 
 ### Added — S10: Polish + Launch

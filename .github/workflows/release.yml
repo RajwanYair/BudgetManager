@@ -1,33 +1,78 @@
 name: Release
-run-name: Release ${{ github.ref_name }}
+run-name: Release ${{ github.event_name == 'schedule' && 'latest tag' || (github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name) }}
 
 on:
   push:
     tags:
       - "v[0-9]+.[0-9]+.[0-9]+"
+  schedule:
+    # Recheck the latest release once every Monday at 07:00 UTC.
+    - cron: "0 7 * * 1"
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag to release (e.g. v1.7.0)"
+        description: "Tag to release (e.g. v1.11.0)"
         required: true
         type: string
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name == 'schedule' && 'weekly' || (github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name) }}
   cancel-in-progress: false
 
 env:
   NODE_VERSION: "22"
-  RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
 
 jobs:
+  resolve-tag:
+    name: Resolve Release Tag
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.resolve.outputs.tag }}
+
+    steps:
+      - name: Resolve and validate tag
+        id: resolve
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$EVENT_NAME" == "schedule" ]]; then
+            TAG="$(git ls-remote --refs --tags origin 'v*' |
+              awk '{print $2}' |
+              sed 's#refs/tags/##' |
+              grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' |
+              sort -V |
+              tail -n 1)"
+          elif [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            TAG="$INPUT_TAG"
+          else
+            TAG="$REF_NAME"
+          fi
+
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid release tag: $TAG"
+            exit 1
+          fi
+
+          git ls-remote --exit-code --refs origin "refs/tags/$TAG" >/dev/null
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
   build-and-release:
     name: Build and Create GitHub Release
+    needs: resolve-tag
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ needs.resolve-tag.outputs.tag }}
 
     steps:
       - uses: actions/checkout@v7
@@ -40,13 +85,6 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
 
-      - name: Validate release tag
-        run: |
-          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Invalid release tag: $RELEASE_TAG"
-            exit 1
-          fi
-
       - name: Install repository dependencies
         run: npm ci
 
@@ -56,17 +94,24 @@ jobs:
       - name: Run strict typecheck
         run: npm run typecheck
 
+      - name: Check i18n parity
+        run: node scripts/check-i18n-parity.mjs
+
       - name: Build production bundle
         run: npm run build
 
-      - name: Create dist archive
+      - name: Create dist archive and checksum
         run: |
+          set -euo pipefail
           zip -r "budgetmanager-${RELEASE_TAG}.zip" dist/
+          sha256sum "budgetmanager-${RELEASE_TAG}.zip" > "budgetmanager-${RELEASE_TAG}.zip.sha256"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.RELEASE_TAG }}
           generate_release_notes: true
-          files: budgetmanager-${{ env.RELEASE_TAG }}.zip
+          files: |
+            budgetmanager-${{ env.RELEASE_TAG }}.zip
+            budgetmanager-${{ env.RELEASE_TAG }}.zip.sha256
           fail_on_unmatched_files: true

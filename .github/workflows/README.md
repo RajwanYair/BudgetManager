@@ -2,13 +2,13 @@
 
 BudgetManager uses the following GitHub Actions workflows:
 
-| Workflow                                               | Trigger                                  | Purpose                                              |
-| ------------------------------------------------------ | ---------------------------------------- | ---------------------------------------------------- |
-| [ci.yml](./ci.yml)                                     | push/PR to main, dispatch                | Typecheck, test, build, deploy to GitHub Pages       |
-| [codeql.yml](./codeql.yml)                             | push/PR to main, weekly Monday, dispatch | CodeQL security scan (JS/TS)                         |
-| [release.yml](./release.yml)                           | tag `v*.*.*`, dispatch                   | Build, test, create GitHub release with dist archive |
-| [dependabot-automerge.yml](./dependabot-automerge.yml) | dependabot PRs                           | Auto-merge patch + minor devDep updates              |
-| [labeler.yml](./labeler.yml)                           | PR opened/updated                        | Apply `area:` labels from changed paths              |
+| Workflow                                               | Trigger                                  | Purpose                                                  |
+| ------------------------------------------------------ | ---------------------------------------- | -------------------------------------------------------- |
+| [ci.yml](./ci.yml)                                     | push/PR to main, dispatch                | Typecheck, test, build, deploy to GitHub Pages           |
+| [codeql.yml](./codeql.yml)                             | push/PR to main, weekly Monday, dispatch | CodeQL security scan (JS/TS)                             |
+| [release.yml](./release.yml)                           | tag `v*.*.*`, weekly Monday, dispatch    | Resolve tag, test, typecheck, build, archive and release |
+| [dependabot-automerge.yml](./dependabot-automerge.yml) | dependabot PRs                           | Auto-merge patch + minor devDep updates                  |
+| [labeler.yml](./labeler.yml)                           | PR opened/updated                        | Apply `area:` labels from changed paths                  |
 
 ## What ci.yml Does
 
@@ -33,6 +33,14 @@ The repository declares its development dependencies in [package.json](../../pac
 - Prefer explicit job names, `timeout-minutes`, and `ubuntu-24.04` runner (not `ubuntu-latest`).
 - Pin action versions to major tags, not floating `@main`.
 - Document any new workflow file in this README.
+
+## Release Automation
+
+- Pushing a semver tag such as `v1.11.0` runs the release workflow.
+- A developer can rerun a release from Actions by selecting **Release** and supplying the exact tag in **workflow_dispatch**.
+- The scheduled run resolves and rebuilds the latest semver tag every Monday at 07:00 UTC. It does not create a new tag or version.
+- The release gate runs tests, strict typechecking, i18n parity, and a production build before publishing.
+- GitHub Releases include both the `dist` ZIP and a SHA-256 checksum.
 
 ## Known Repository Validation Status
 

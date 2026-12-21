@@ -50,6 +50,10 @@ npm run build
 | Google Sheets     | Backend (via Apps Script)        |
 | GitHub Pages      | Hosting                          |
 
+## Releases
+
+Stable releases are created by pushing a semver tag such as `v1.11.0`. Developers can also open **Actions > Release** and run **workflow_dispatch** with an existing tag. A read-only scheduled run rechecks the latest semver tag every Monday at 07:00 UTC; it does not publish a new version automatically.
+
 ## VS Code and Copilot
 
 The repository includes shared MCP configuration in [.vscode/mcp.json](.vscode/mcp.json), repository instructions in [.github/copilot-instructions.md](.github/copilot-instructions.md), and current custom agents in [.github/agents/](.github/agents/). To install the recommended VS Code extensions and validate GitHub CLI, `uvx`, and MCP prerequisites, run the interactive Windows setup script:
